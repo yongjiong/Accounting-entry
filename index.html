@@ -4,104 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>分录练习册 · 第四版</title>
+<meta name="workbook-version" content="5">
+<title>分录练习册</title>
 <style>
-:root{color-scheme:light;--ink:#1b322d;--muted:#51665f;--green:#145844;--line:#d8e2db;--paper:#fff;--wash:#edf5ef;--gold:#88581b;--focus:#137c5c}
+:root{color-scheme:light;--ink:#192f2f;--muted:#536866;--green:#12584e;--quiet:#32695e;--line:#dce4dc;--paper:#fffffc;--wash:#edf5f0;--gold:#946125;--wheat:#faf1df;--shadow:0 10px 30px #223a3108,0 2px 5px #223a3104;--serif:"Songti SC","STSong","Source Han Serif SC","SimSun",serif}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6f1;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
-main{width:min(100%,900px);margin:auto;padding:36px 28px}
-.mast,.bar,.rowhead,.context,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mast{border-top:3px solid var(--green);padding-top:12px;font-weight:650;font-size:.84rem;letter-spacing:.045em;color:var(--green)}
-.off{display:inline-flex;align-items:center;gap:7px;font-weight:500;letter-spacing:0}
-.off:before{content:"";width:7px;height:7px;border-radius:50%;background:#258052}
-h1,h2,h3,h4,p,ol{margin:0}
-h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:.04em;line-height:1.28;margin:12px 0 4px}
-header p{color:var(--muted);margin-bottom:20px}
-form,.result,.cases{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px 22px;margin:0 0 14px}
-label{font-weight:680}
-textarea,input,button,select{font:inherit;color:inherit}
-button,summary{cursor:pointer}
-button{background:none;border:0;border-radius:8px;padding:0}
-button:focus-visible,textarea:focus,summary:focus-visible,select:focus,input:focus{outline:3px solid #8ab9a6;outline-offset:2px}
-.entry{display:flex;align-items:stretch;gap:12px;margin:9px 0 11px}
-textarea{display:block;min-width:0;width:100%;height:84px;resize:vertical;min-height:74px;max-height:230px;line-height:1.6;padding:12px;border:1px solid #9ab1a5;border-radius:10px;background:#fdfefc}
-textarea::placeholder,input::placeholder{color:#647770}
-.primary{background:var(--green);border-radius:10px;padding:12px 24px;color:white;white-space:nowrap;font-weight:650;align-self:stretch}
-.primary:hover{background:#0e4938}
-.subtle,.subtle:hover,.minor,.micro,.context,.examples,footer{font-size:.86rem;color:var(--muted)}
-.subtle,.link{padding:3px 4px;color:var(--green);font-weight:550}
-.link{font-size:.9rem;text-decoration:underline;text-underline-offset:4px;display:inline-block}
-.subtle:hover,.link:hover{text-decoration:underline}
-.context{margin-top:8px;background:var(--wash);border-radius:8px;padding:6px 10px}
-.context span{min-width:0;white-space:pre-line}
-.context button{flex-shrink:0}
-.examples,.choices,.facts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.chip,.choice{border:1px solid var(--line);border-radius:8px;padding:5px 11px;color:var(--green);background:white;line-height:1.5;text-align:left}
-.chip:hover,.choice:hover,.case-button:hover{background:var(--wash);border-color:#90b4a3}
-.result{scroll-margin-top:14px}
-h2{font-size:1.34rem;line-height:1.42}
-h3{font-size:1rem;margin:15px 0 7px}
-h4{font-size:1.02rem;margin:13px 0 5px}
-.facts{font-size:.9rem;color:var(--green);margin-top:8px}
-.fact{display:inline-block;background:var(--wash);padding:3px 10px;border-radius:6px}
-.bigask{font-size:1.08rem;font-weight:660;line-height:1.6;margin-top:9px}
-.choices{margin:12px 0 6px}
-.choice{border-color:#a5c1b3;padding:7px 13px;font-size:.94rem}
-.reason,.note,.minor{font-size:.9rem;line-height:1.7;margin-top:6px;color:var(--muted)}
-.note{margin-top:10px}
-.badge{display:inline-block;flex-shrink:0;font-size:.8rem;color:var(--green);background:var(--wash);border-radius:6px;padding:3px 8px}
-.stop,.ask{border-color:#dbceb1;background:#fffdf8}
-.stop h2,.ask h2{color:#765218}
-.stop .badge,.ask .badge{background:#f7eedb;color:#785622}
-.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.card{background:#f3f7f3;border-radius:10px;padding:12px 14px}
-.card strong{display:block;font-size:1.01rem}
-.card p{font-size:.91rem;margin-top:3px;color:#384f46}
-.tag{font-size:.88rem;color:var(--green);font-weight:600}
-.ledger{border-top:1px solid #b9cdbf;font-variant-numeric:tabular-nums}
-.row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;border-bottom:1px solid var(--line);padding:8px 5px;align-items:baseline}
-.row b{color:var(--green)}
-.row .amt{font-weight:600}
-.row small{display:block;color:var(--muted);font-size:.8rem}
-.part+.part{margin-top:22px;border-top:2px solid var(--line);padding-top:15px}
-.part h3:first-child{color:var(--green);margin-top:0;font-size:1.1rem}
-.cases{padding:14px 21px}
-summary{font-weight:650;color:var(--green)}
-summary small{font-weight:500;margin-left:6px;color:var(--muted)}
-.controls{margin:12px 0;flex-wrap:wrap}
-.controls input,.controls select{font-size:.93rem;border:1px solid #a5b7ae;border-radius:8px;padding:8px 10px;background:white;max-width:100%;min-width:0}
-.controls input{flex:1 1 170px}
-.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px;max-height:340px;overflow:auto;margin-top:10px}
-.case-button{padding:9px 11px;background:white;color:var(--ink);border:1px solid var(--line);text-align:left;font-size:.92rem}
-.case-button small{display:block;color:var(--muted);font-size:.8rem}
-.case-head{font-size:.85rem;color:var(--green);margin-bottom:6px}
-.stem{margin-top:9px;background:#f3f7f3;padding:12px 15px;border-radius:9px}
-footer{padding:2px 4px}
-footer details{margin-bottom:5px}
-footer p{margin:6px 0}
-a{color:var(--green)}
 [hidden]{display:none!important}
-@media(max-width:570px){
- main{padding:20px 13px}header p{margin-bottom:14px;font-size:.94rem}
- form,.result,.cases{padding:14px}.entry{display:block}.primary{margin-top:8px;width:100%;padding:9px}
- .examples{gap:6px}.chip{padding:5px 8px}.cards{grid-template-columns:1fr;gap:7px}
- .row{font-size:.92rem;grid-template-columns:29px minmax(0,1fr) auto;padding:8px 1px;gap:4px}
- .rowhead{align-items:flex-start;gap:8px}h2{font-size:1.16rem}
- .row .amt{max-width:40vw;text-align:right}.controls{gap:7px}.card{padding:10px 12px}
- .choices{gap:6px}.choice{font-size:.9rem}.context{font-size:.83rem}
+html{min-height:100%;scroll-padding-top:18px}
+body{margin:0;background-color:#f6f6f0;background-image:radial-gradient(ellipse at 75% 0%,#dbeae07d,transparent 580px);background-repeat:no-repeat;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(100%,984px);margin:auto;padding:0 36px 40px}
+#practice-page,#library-page,#detail-page,footer{width:min(100%,840px);margin-inline:auto}
+h1,h2,h3,h4,p,ol{margin:0}
+a{color:var(--green);text-underline-offset:4px}
+button,summary,select{cursor:pointer}
+textarea,input,button,select{font:inherit;color:inherit}
+button{background:none;border:0;border-radius:8px;padding:0}
+button,a,input,select,textarea{transition:background-color .15s,color .15s,box-shadow .15s,border-color .15s}
+button:focus-visible,a:focus-visible,textarea:focus,summary:focus-visible,select:focus,input:focus{outline:3px solid #90c2ae;outline-offset:2px}
+.bar,.rowhead,.context,.controls,.library-head,.case-top,.mast,.brand,.hero,.action,.end-links,.off,.nav,.primary,.examples,.choices,.facts,.section-title,.jump-links{display:flex;align-items:center;gap:12px}
+.bar,.rowhead,.context,.library-head,.case-top,.mast,.hero,.action,.end-links{justify-content:space-between}
+.mast{min-height:84px;position:relative;border-bottom:1px solid #cedbd2;gap:20px}
+.brand{gap:10px;text-decoration:none;white-space:nowrap;font-size:1.18rem;font-weight:730;letter-spacing:.045em;color:#15483f}
+.off{font-size:.8rem;gap:7px;color:#49675d;white-space:nowrap}
+.off:before{content:"";width:7px;height:7px;border-radius:50%;background:#3f8a69;box-shadow:0 0 0 4px #deede4}
+.nav{gap:8px;justify-content:center}
+.nav a{transition:none;text-decoration:none;color:var(--muted);white-space:nowrap;border-radius:9px;padding:9px 17px;line-height:1.5;font-size:.96rem;font-weight:560;text-align:center}
+.nav a:hover,.subtle:hover{background:#e2ede5;color:#12473e}
+.nav a.current[aria-current=page]{background:#14564d;color:#fffdf5;font-weight:650}
+.hero,.library-head{padding:23px 5px 19px}
+.hero h1,.library-head h1,.case-intro h1{font-family:var(--serif);font-weight:750;letter-spacing:.045em;line-height:1.28;color:#153e36}
+.hero h1,.library-head h1{font-size:clamp(2rem,5vw,2.8rem)}
+.hero p,.library-head p{margin-top:9px;color:var(--muted);line-height:1.65}
+.still{width:188px;height:auto;margin-right:18px;flex-shrink:0}
+form,.result,.cases{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);padding:26px 30px;margin:0 0 19px}
+label{font-size:1.1rem;font-weight:680}
+.entry{margin:13px 0 21px}
+textarea{display:block;min-width:0;width:100%;height:116px;resize:vertical;min-height:88px;max-height:300px;line-height:1.8;padding:15px 17px;border:1px solid #aec1b7;border-radius:12px;background:#fbfcf9;box-shadow:inset 0 1px 3px #17352b08;font-size:1.04rem}
+textarea::placeholder,input::placeholder{color:#687a73}
+textarea:focus{background:#fff;border-color:var(--green);outline:3px solid #d5e9dd;outline-offset:1px}
+.action{margin-top:15px}
+.action small,.micro,.context,.examples,footer,.subtle{font-size:.865rem;color:var(--muted)}
+kbd{font:inherit;display:inline-block;border:1px solid var(--line);border-bottom-width:2px;padding:0 5px;border-radius:5px;font-size:.79rem;background:#f8f9f5}
+.primary{justify-content:center;background:var(--green);border-radius:11px;padding:12px 22px;color:white;font-weight:620;min-width:158px;box-shadow:0 3px 7px #13483a13}
+.primary:hover{background:#0e453c;box-shadow:0 4px 10px #13483a26}
+.primary:active{transform:translateY(1px)}
+.subtle,.link{padding:4px 7px;color:var(--green);font-weight:560}
+.link,.ref,.citation{display:inline-block;font-size:.91rem;text-decoration:underline;text-underline-offset:4px;margin-top:13px}
+.context{margin-top:9px;background:var(--wash);border-radius:8px;padding:8px 11px}
+.context span{min-width:0;white-space:pre-line}
+.context button,.badge,.total,.number{flex-shrink:0}
+.examples,.choices,.facts,.jump-links{gap:9px;flex-wrap:wrap}
+.examples{border-top:1px solid var(--line);padding-top:18px}
+.examples>span{margin-right:4px}
+.chip,.choice,.jump{border:1px solid #d4e3d9;border-radius:8px;padding:6px 12px;color:#285e50;background:#f7faf6;line-height:1.6;text-align:left}
+.chip:hover,.choice:hover,.case-button:hover,.jump:hover{background:#edf6ee;border-color:#8eb3a2}
+#result{scroll-margin-top:14px}
+h2{font-size:1.4rem;line-height:1.45;font-weight:690}
+h3,.answer-title,.why-title{font-size:1.055rem;margin:23px 0 10px;line-height:1.6}
+.section-title{align-items:baseline;gap:10px;margin:26px 0 12px}
+.number{font-size:.83rem;color:#8d6226;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.rowhead{align-items:baseline;gap:10px}
+.facts{color:var(--green);font-size:.93rem}
+.fact,.badge,.total{display:inline-block;background:var(--wash);padding:4px 11px;border-radius:7px;color:var(--green)}
+.badge{font-size:.81rem}
+.total{background:#f8efdb;border:1px solid #ecdebb;color:#735326;font-weight:650;font-size:.93rem}
+.bigask{font-size:1.12rem;font-weight:660;line-height:1.65;margin-top:16px}
+.choices{margin:14px 0 7px}
+.choice{border-color:#96b6ab;background:#fff;padding:9px 14px;font-size:.95rem}
+.reason,.note,.minor{font-size:.92rem;line-height:1.8;margin-top:10px;color:var(--muted)}
+.note{margin-top:14px}
+.stop,.ask{border-color:#e2d3ad;background:#fffefa}
+.stop h2,.ask h2{color:#705121}
+.stop .badge,.ask .badge{background:var(--wheat);color:#785622}
+.stop .facts,.ask .facts{margin:15px 0}
+.cards{display:flex;flex-direction:column;padding:0 18px;border:1px solid var(--line);border-radius:13px;background:#fbfcfa}
+.card{padding:16px 0;min-width:0}
+.card+.card{border-top:1px solid var(--line)}
+.card strong{display:block;font-size:1.055rem;line-height:1.6;font-weight:660}
+.card p{font-size:.965rem;margin-top:5px;color:#344c47;line-height:1.75}
+.tag{display:block;margin-top:6px;font-size:.905rem;color:var(--green);font-weight:620}
+.ledger{padding:3px 18px;background:#eef6f0;border:1px solid #d3e3d9;border-radius:13px;font-variant-numeric:tabular-nums}
+.ledger .row:last-child{border-bottom:0}
+.row{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid #d0e1d7;padding:14px 0;line-height:1.55}
+.row b{flex:0 0 2.1em;color:var(--green);white-space:nowrap}
+.posting,.account-body,.index-info,.search-box,.hero>div{min-width:0;flex:1}
+.row .account,.row .amt,.row small{display:block;max-width:100%;overflow-wrap:anywhere}
+.row .account{font-weight:600}
+.row .amt{margin-top:4px;color:#105246;font-weight:680;font-size:1.1rem;line-height:1.5;letter-spacing:.012em}
+.row small{margin-top:4px;color:var(--muted);font-size:.82rem}
+.part{padding-top:23px}
+.part+.part{margin-top:28px;border-top:1px solid #b4c9bb;padding-top:26px}
+.part h3:first-child{color:var(--green);margin:0;font-size:1.17rem}
+.part .section-title{margin-top:19px}
+.library-head{padding:35px 3px 26px}
+.library-head h1{font-size:clamp(1.95rem,4vw,2.4rem)}
+.controls{margin-bottom:16px;flex-wrap:wrap}
+.search-box{position:relative;flex-basis:200px}
+.search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#668177;pointer-events:none}
+.controls input,.controls select{border:1px solid #b8c9bf;border-radius:10px;padding:10px 14px;background:white;max-width:100%;min-width:0;min-height:46px;line-height:1.5;appearance:none;-webkit-appearance:none}
+.controls input{width:100%;padding-left:43px}
+.controls select{flex:0 1 204px;padding-right:34px;background:linear-gradient(45deg,transparent 50%,#49796a 50%) calc(100% - 18px) 51%/6px 6px no-repeat,linear-gradient(135deg,#49796a 50%,transparent 50%) calc(100% - 12px) 51%/6px 6px no-repeat,#fff}
+.casegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:10px}
+.case-button{display:flex;align-items:center;gap:14px;position:relative;padding:15px 30px 15px 16px;background:#fff;border:1px solid #dae5dd;text-align:left;border-radius:12px;font-weight:610;text-decoration:none;color:var(--ink);line-height:1.55;min-width:0}
+.case-button:after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-53%);color:var(--quiet);font-size:1.35rem;font-weight:500}
+.case-button small{display:block;color:var(--muted);font-size:.825rem;font-weight:460;margin-bottom:4px}
+.index-no{font:600 1.04rem/1.45 Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
+.index-info{padding-left:13px;border-left:1px solid #d4e4da}
+.case-top{padding:22px 1px 15px;flex-wrap:wrap}
+.case-top a,.end-links a{font-size:.95rem;text-decoration:none;margin:0}
+.case-top a:hover,.end-links a:hover{color:#092d27;text-decoration:underline}
+.case-pager{display:flex;gap:17px}
+.case-pager a[aria-disabled=true]{color:#7c8985;opacity:.72;text-decoration:none}
+.empty{grid-column:1/-1;padding:14px 0}
+#case-detail{padding:30px 36px}
+.case-head,.step-label{font-size:.85rem;font-weight:660;color:var(--quiet);letter-spacing:.05em}
+.case-intro h1{font-size:clamp(1.6rem,3.6vw,2rem);margin:7px 0 19px;letter-spacing:.01em;line-height:1.5}
+.problem,.calculation{padding:15px 18px;background:#f5f7f3;border-radius:4px 11px 11px 4px;border-left:3px solid #79a08d}
+.problem strong,.calculation strong{display:block;margin:0 0 5px;color:var(--green);font-size:.88rem}
+.problem p,.reasoning,.calculation p{line-height:1.88}
+.quick{margin-top:8px;text-align:right}
+.jump-links{margin:10px 0 4px;font-size:.875rem}
+.jump{background:transparent}
+.solution{margin-top:12px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:10px}
+.solution+.solution{margin-top:36px;padding-top:28px;border-top:2px solid #c3d8ca}
+.step-label{color:#88622d}
+.solution h2{font-size:1.25rem;margin:5px 0 9px}
+.reasoning{color:#2c4640}
+.calculation{margin-top:15px;background:#fbf5e9;border-color:#d2a564;color:#524324}
+.calculation strong{color:#815920}
+.book-line{display:flex;gap:14px;align-items:flex-start}
+.side{display:inline-block;border-radius:6px;font-size:.86rem;line-height:1.55;white-space:nowrap;font-weight:650;padding:4px 9px}
+.debit{background:#e3f1ea;color:#12604b}.credit{background:#f3ecdf;color:#855720}
+.citation{display:inline-block;max-width:100%;margin-top:18px;color:var(--quiet);font-size:.84rem}
+.end-links{border-top:1px solid var(--line);margin-top:28px;padding-top:17px}
+footer{font-size:.86rem;padding:2px 4px;color:var(--muted)}
+summary{cursor:pointer;color:var(--quiet);font-weight:620}
+footer details{margin-bottom:6px}footer p{margin:7px 0}
+@media(max-width:800px){
+ main{padding:0 24px 32px}.nav{gap:2px}.nav a{padding:8px 12px}.mast{gap:10px}.off{font-size:.78rem}
+ .still{width:157px;margin-right:0}.case-button{gap:9px;padding:12px 26px 12px 12px}.index-info{padding-left:10px}
 }
+@media(max-width:680px){
+ main{padding:0 15px 28px}
+ .mast{padding:18px 2px 12px;flex-wrap:wrap;gap:15px 8px}
+ .nav{order:3;flex:1 0 100%;gap:6px}.nav a{flex:1;font-size:.94rem;padding:9px 0}
+ .brand{font-size:1.08rem;gap:9px}.brand svg{width:33px;height:33px}
+ .hero,.library-head{padding:21px 1px 18px;gap:6px}.hero h1,.library-head h1{font-size:1.95rem}
+ .hero p,.library-head p{font-size:.89rem;margin-top:6px}.still{width:98px}
+ form,.result,.cases,#case-detail{padding:17px;border-radius:15px;margin-bottom:14px}
+ label{font-size:1.025rem}
+ .entry{margin:10px 0 15px}.action{margin-top:11px}.action small{display:none}.primary{width:100%;padding:11px}
+ textarea{height:100px;padding:12px;font-size:1rem}.examples{gap:7px;padding-top:14px}.chip{padding:6px 9px}
+ .rowhead{align-items:flex-start;gap:8px}h2{font-size:1.2rem}
+ .card{padding:14px 0}.cards{padding:0 14px}.card strong{font-size:1rem}
+ .row{padding:12px 0;font-size:1rem;gap:4px}.row .amt{font-size:1.06rem}
+ .ledger{padding:1px 13px}.choices,.facts,.jump-links{gap:7px}.choice{font-size:.94rem}
+ .section-title{margin:21px 0 10px;font-size:1.025rem}.part{padding-top:19px}
+ .casegrid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .controls{gap:9px}.controls select,.search-box{flex:1 1 100%;width:100%}
+ .case-top{gap:8px;padding:18px 0 14px}.case-top a,.end-links a{font-size:.89rem}.case-pager{gap:11px}
+ .case-intro h1{margin-bottom:13px}.problem,.calculation{padding:13px}.problem p,.reasoning,.calculation p{font-size:.97rem;line-height:1.8}
+ .book-line{gap:10px}.side{font-size:.81rem;padding:3px 6px}
+ .solution{padding-top:18px}.solution h2{font-size:1.16rem}.jump{padding:7px 10px}
+}
+@media(max-width:370px){
+ main{padding:0 11px 24px}.hero h1{font-size:1.79rem}.still{width:77px}
+ .brand{font-size:1rem}.off{font-size:.73rem}form,.result,.cases,#case-detail{padding:14px}
+ .case-pager{gap:8px}.book-line{display:block}.side{margin-bottom:7px}
+ .end-links{gap:6px}.end-links .subtle{padding-left:1px;padding-right:1px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body><main>
-<header>
-<div class="mast"><span>会计实操 · 04</span><span class="off">本地离线 · 无 AI</span></div>
-<h1>分录练习册</h1>
-<p>用一句话写下发生的业务，看看钱往哪走，为什么记借方或贷方。</p>
+<header class="mast">
+<a class="brand" href="#practice">
+<svg viewBox="0 0 40 40" aria-hidden="true" width="38" height="38">
+<rect width="40" height="40" rx="11" fill="#115950"/>
+<path d="M8 10.5Q14 9 20 13Q26 9 32 10.5V29Q26 28 20 31Q14 28 8 29Z" fill="none" stroke="#fffdf4" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M20 13V31M11.5 16l5 1m-5 4 5 1" fill="none" stroke="#fffdf4" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M24 10.4V22l2.5-2.2L29 22V9.5Z" fill="#e5b45e"/></svg>
+<span>会计实操</span></a>
+<nav class="nav" aria-label="切换页面">
+<a href="#practice" data-page="practice">分录练习</a>
+<a href="#basic" data-page="basic">初级案例</a>
+<a href="#intermediate" data-page="intermediate">中级案例</a>
+</nav>
+<span class="off">离线使用 · 无 AI</span>
+</header>
+<section id="practice-page">
+<header class="hero">
+<div><h1>分录练习册</h1><p>写一笔业务，从科目的增减看懂借贷方向。</p></div>
+<svg viewBox="0 0 245 144" aria-hidden="true" class="still" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="120" cy="119" rx="103" ry="10" fill="#1b4c42" opacity=".08"/>
+<g transform="rotate(-9 130 82)">
+<rect x="44" y="27" width="148" height="93" rx="7" fill="#164d45"/>
+<path d="M48 109h139v6H48z" fill="#eee8d4"/>
+<path d="M117 35Q87 20 49 26v84Q82 105 117 119Q147 105 186 110V26Q143 20 117 35Z" stroke="#377567" stroke-width="1.45" fill="#fffdf4"/>
+<path d="M117 35v84M59 48h46M59 59h46M59 70h46M59 81h46M59 92h46M129 49h45M129 60h45M129 71h45M129 82h45M129 93h45" stroke="#a1b9a7" stroke-width="1.15"/>
+<path d="M91 40v60m55-59v59" stroke="#d79164" stroke-width="1.2"/>
+<path d="M99 29v29l5-5 5 5V32" fill="#da964e"/>
+<path d="M63 55h10m-10 11h15m-15 11h9m29 11h-5m37-34h5m12 34h14" stroke="#446d65" stroke-width="2"/>
+</g>
+<g transform="rotate(35 184 70)">
+<path d="M178 25q0-6 6-6t6 6v79h-12Z" fill="#15564f" stroke="#103e37" stroke-width="1.2"/>
+<path d="M178 99h12v7h-12zM178 42h12v4h-12z" fill="#dcaa5d"/>
+<path d="M178 106l6 18 6-18Z" fill="#f5cd7c" stroke="#9a6d30"/>
+<path d="M184 114v9M184 125l-1 3" stroke="#183f38" stroke-width="1.7"/>
+<path d="M187 22q6 0 6 6v26" stroke="#c48c3b" stroke-width="2.5"/>
+<path d="M181 51v41" stroke="#68a093" stroke-width="1.6"/>
+</g>
+<g stroke="#d59a49" stroke-width="2"><path d="M31 20v13m-6-6h12M206 83v10m-5-5h10"/></g>
+</svg>
 </header>
 <form id="form" autocomplete="off">
 <div class="bar"><label for="input" id="label">发生了什么？</label><button id="clear" class="subtle" type="button">清空重写</button></div>
 <div class="context" id="context" hidden><span id="previous"></span><button id="edit" class="subtle" type="button">改原句</button></div>
-<div class="entry"><textarea id="input" rows="2" required maxlength="320" placeholder="例如，A 代 B 付运费 425 元" spellcheck="false" autocomplete="off"></textarea><button id="submit" type="submit" class="primary">分析</button></div>
+<div class="entry"><textarea id="input" rows="2" required maxlength="320" placeholder="例如，A 代 B 付运费 425 元" spellcheck="false" autocomplete="off"></textarea>
+<div class="action"><small><kbd>Ctrl</kbd> 或 <kbd>⌘</kbd> + <kbd>Enter</kbd> 快速分析</small><button id="submit" type="submit" class="primary">分析<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>
+</div>
 <div class="examples"><span>试一笔</span>
 <button type="button" class="chip" data-ex="A代B 付运费 425元">代付运费</button>
 <button type="button" class="chip" data-ex="A收到B转入的运费425元">收到运费</button>
@@ -111,14 +232,24 @@ a{color:var(--green)}
 </div>
 </form>
 <section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
-<details class="cases" id="cases">
-<summary>初级与中级案例库 <small id="case-total"></small></summary>
-<p class="minor">按标题或题干查找。输入完整原题或标题时会标明案例来源，改动金额后按实际业务重新判断。</p>
-<div class="controls"><select id="case-level" aria-label="案例级别"><option value="">全部级别</option><option value="初">初级</option><option value="中">中级</option></select><input id="case-search" type="search" placeholder="搜索案例，例如存货、折旧、租赁" aria-label="搜索案例" autocomplete="off"></div>
-<span class="micro" id="case-count" aria-live="polite"></span>
+</section>
+<section id="library-page" hidden aria-labelledby="library-title">
+<div class="library-head"><div><h1 id="library-title"></h1><p>选一道题，逐步看懂业务、金额和借贷方向。</p></div><span class="total" id="case-total"></span></div>
+<div class="cases">
+<div class="controls">
+<div class="search-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5 5" stroke-linecap="round"/></svg><input id="case-search" type="search" placeholder="搜索标题或题干" aria-label="搜索当前级别案例" autocomplete="off"></div>
+<select id="case-area" aria-label="按章节筛选"></select>
+</div>
+<div class="bar"><span class="micro" id="case-count" role="status"></span><button id="case-clear" class="subtle" type="button">重置筛选</button></div>
 <div class="casegrid" id="case-list"></div>
-</details>
-<footer><details><summary>可以分析哪些业务？</summary>
+</div>
+</section>
+<section id="detail-page" hidden aria-label="案例详情">
+<div class="case-top"><a id="back-list" href="#basic">返回列表</a>
+<div class="case-pager"><a id="prev-case">上一例</a><a id="next-case">下一例</a></div></div>
+<article class="result" id="case-detail"></article>
+</section>
+<footer><details id="scope"><summary>可以分析哪些业务？</summary>
 <p>常见练习包括代垫与归还、应收应付、银行存取、借款本金、预收预付、工资、办公和广告支出、材料采购与领用、完工入库、固定资产购入和计提折旧等。不同业务所需信息不同。</p>
 <p>一次写一笔，金额建议带“元”。同一笔代垫和收回可分两次提交，或各写一行。需要补充时，直接在原框补一句。想重新开始可点“清空重写”。按 Ctrl 或 ⌘ 加回车也可分析。</p>
 <p>案例库保留原题假设。多金额、税费、外币、分期等复杂条件通常只能查阅案例。默认从本企业视角，写明 A、B 时按页面列出的主体理解。金额按人民币计。</p>
@@ -126,7 +257,8 @@ a{color:var(--green)}
 <p>仅供学习。输入只在当前页面中处理，不上传、不保存，刷新后清空。</p></footer>
 </main>
 <script id="engine">
-const CASES=[["初","会计基础","现金盘亏和责任赔偿","盘点少351元，查明前转待处理。批准后责任人赔300元，其余51元是日常管理原因，赔款尚未到账。",[["发现：少的是库存现金",[["待处理财产损溢",351]],[["库存现金",351]]],["批准：责任赔偿是应收而非收现",[["其他应收款",300],["管理费用",51]],[["待处理财产损溢",351]]]]],["初","会计基础","现金盘盈原因不明","盘点发现现金多120元。批准后查无原因。",[["发现：现金实有数增加",[["库存现金",120]],[["待处理财产损溢",120]]],["批准：无法查明原因",[["待处理财产损溢",120]],[["营业外收入",120]]]]],["初","资产","现金存银行","把现钞1000元送存企业银行账户，已入账。",[["现金转成银行存款，总资产不变",[["银行存款",1000]],[["库存现金",1000]]]]],["初","资产","开银行汇票","将20000元转入银行，用于办理银行汇票。",[["一般存款转为有特定用途的银行汇票存款",[["其他货币资金—银行汇票",20000]],[["银行存款",20000]]]]],["初","资产","代垫运费与收回","A 用银行转账代 B 垫付运费425元，约定向 B 收回。B 后来全额转账归还。",[["A 垫付：形成对 B 的应收款",[["其他应收款—B",425]],[["银行存款",425]]],["A 收回：冲掉前一笔应收款，不是收入",[["银行存款",425]],[["其他应收款—B",425]]]]],["初","资产","应收账款改收票据","客户以面值8000元的商业汇票抵偿已入账应收账款。",[["收款权仍在，只改成以票据为凭据",[["应收票据",8000]],[["应收账款",8000]]]]],["初","资产","预付供应商货款","银行转账预付供应商材料款3500元，尚未收到材料。",[["取得要求对方交货的权利",[["预付账款",3500]],[["银行存款",3500]]]]],["初","资产","核销坏账","经批准核销一笔600元应收账款，该笔已足额计提坏账准备。",[["用已计提准备冲销应收款，不再重复确认损失",[["坏账准备",600]],[["应收账款",600]]]]],["初","资产","应收股利收到","以前已确认应收股利300元，本期银行到账。",[["收款只是将应收股利转为银行存款",[["银行存款",300]],[["应收股利",300]]]]],["初","资产","应收利息收到","分期付息债券的已确认应收利息500元到银行。",[["旧的应收利息转为银行存款",[["银行存款",500]],[["应收利息",500]]]]],["初","资产","交易性金融资产取得与期末下跌","以银行存款支付2000元买交易性金融资产，价款含已宣告未领取的现金股利120元；另付交易费5元，不考虑税。期末公允价值1860元。",[["取得：成本2000−120＝1880，另付5是交易费",[["交易性金融资产—成本",1880],["应收股利",120],["投资收益",5]],[["银行存款",2005]]],["期末：1860和1880比较，下降20",[["公允价值变动损益",20]],[["交易性金融资产—公允价值变动",20]]]]],["初","资产","交易性金融资产出售","成本800，账上已累计公允价值上升100，整笔以950出售，款项入银行，无其他费用。",[["处置：账面余额900，实际售价950，差额50",[["银行存款",950]],[["交易性金融资产—成本",800],["交易性金融资产—公允价值变动",100],["投资收益",50]]]]],["初","资产","购材料已入库（进项可抵扣）","一般纳税人购入材料，实际成本法、材料已入库，价款1000元，合规凭证注明可抵扣进项税130元，合计1130元由银行付清。",[["进项税可抵扣，不计入原料成本",[["原材料",1000],["应交税费—应交增值税（进项税额）",130]],[["银行存款",1130]]]]],["初","资产","原材料用于生产","领用已入库原材料2400元，全部用于某产品直接生产。",[["材料转入产品成本，不是行政费用",[["生产成本",2400]],[["原材料",2400]]]]],["初","资产","计划成本采购入库","采购材料实际成本900元，不考虑税；已银行付清，随后验收入库，计划成本1000元。",[["采购：先记录实际采购成本",[["材料采购",900]],[["银行存款",900]]],["入库：按计划价入库；节约100记成本差异贷方",[["原材料",1000]],[["材料采购",900],["材料成本差异",100]]]]],["初","资产","委托加工发出材料","将账面成本2000元原材料发给受托方加工，仅考核发料阶段。",[["企业仍拥有材料，转到委托加工环节",[["委托加工物资",2000]],[["原材料",2000]]]]],["初","资产","一次摊销低值易耗品","行政部门领用已入库低值易耗品600元，企业采用一次转销法。",[["领用时将该低值易耗品成本一次计入管理费用",[["管理费用",600]],[["周转材料—低值易耗品",600]]]]],["初","资产","存货跌价及转回","期末成本1000元、可变现净值800元，没有旧准备。下期仍持有该批货，可变现净值回升至950元。",[["第一次：1000−800＝200",[["资产减值损失",200]],[["存货跌价准备",200]]],["第二次：仅转回150，账面价值回到950",[["存货跌价准备",150]],[["资产减值损失",150]]]]],["初","资产","设备购入与折旧计提","银行付12000元购入无需安装的行政设备，已达到预定可使用状态；后续某月应计折旧200元。不考虑税。",[["购入：取得固定资产",[["固定资产",12000]],[["银行存款",12000]]],["折旧：行政部门使用，进管理费用",[["管理费用",200]],[["累计折旧",200]]]]],["初","资产","设备出售","设备原价10000元，累计折旧6000元，无减值，银行收到净售价4500元，无税及清理费。",[["转清理：账面价值4000",[["固定资产清理",4000],["累计折旧",6000]],[["固定资产",10000]]],["收售价",[["银行存款",4500]],[["固定资产清理",4500]]],["结转：出售形成的净收益500",[["固定资产清理",500]],[["资产处置损益",500]]]]],["初","资产","无形资产行政摊销","行政使用的有限年限软件本月应摊销500元。",[["确认行政耗用，以累计摊销反映价值减少",[["管理费用",500]],[["累计摊销",500]]]]],["初","资产","长期待摊费用摊销","已计入长期待摊费用的行政办公相关支出，本月按已确定方案摊销700元。",[["本月受益部分才转入费用",[["管理费用",700]],[["长期待摊费用",700]]]]],["初","负债","应付账款偿还","银行转账付清以前已确认的材料货款2500元。",[["冲掉旧债，不能重复确认采购",[["应付账款",2500]],[["银行存款",2500]]]]],["初","负债","以商业汇票清偿欠货款","开出面值10000元的商业汇票抵付已入账货款。",[["应付账款变成应付票据，不是立即付现金",[["应付账款",10000]],[["应付票据",10000]]]]],["初","负债","计提与发放工资","行政人员当月工资5000元；之后全额银行发放。练习不考虑代扣税费。",[["计提：形成费用和应付工资",[["管理费用",5000]],[["应付职工薪酬—工资",5000]]],["发放：银行付款清偿旧负债",[["应付职工薪酬—工资",5000]],[["银行存款",5000]]]]],["初","负债","短借计息与偿还","短期借款本月借款费用80元，不符合资本化条件，先计提；稍后付同笔利息。",[["计提：当期费用与应付利息同时增加",[["财务费用",80]],[["应付利息",80]]],["支付：冲旧利息不重复记费用",[["应付利息",80]],[["银行存款",80]]]]],["初","负债","缴纳以前已确认的增值税","银行缴纳上期已转入未交增值税明细的500元。",[["缴税清偿旧负债，不再确认本期税额",[["应交税费—未交增值税",500]],[["银行存款",500]]]]],["初","负债","确认应交消费税","销售应税消费品，已按题意计算本期消费税200元，仅写确认消费税。",[["这里考核销售环节消费税，税费负债增加",[["税金及附加",200]],[["应交税费—应交消费税",200]]]]],["初","负债","按面值发行普通债券","银行收到面值与发行价均为10000元的债券款，无发行费用和特殊条款。",[["融资取得钱，同时承担还债义务",[["银行存款",10000]],[["应付债券—面值",10000]]]]],["初","所有者权益","股东出资与资本溢价","有限责任公司收到投资款15000元，投资人在注册资本中份额10000元，无其他事项。",[["份额内形成实收资本，超出部分进资本公积",[["银行存款",15000]],[["实收资本",10000],["资本公积—资本溢价",5000]]]]],["初","所有者权益","宣告与支付现金股利","股东会已批准分配现金股利2000元，随后银行支付。",[["批准：由未分配利润向股东分配",[["利润分配—应付现金股利或利润",2000]],[["应付股利",2000]]],["支付：冲减应付股利",[["应付股利",2000]],[["银行存款",2000]]]]],["初","所有者权益","提取法定盈余公积","按题意从净利润中提取法定盈余公积1000元，金额已核定。",[["所有者权益内部调拨",[["利润分配—提取法定盈余公积",1000]],[["盈余公积—法定盈余公积",1000]]]]],["初","收入","先收钱后发货","客户预付货款1000元转入企业银行，后续商品控制权全部转移，成本600元，不考虑税。",[["预收：履约之前是负债",[["银行存款",1000]],[["合同负债",1000]]],["交货：履约后确认收入",[["合同负债",1000]],[["主营业务收入",1000]]],["结成本：售出商品离开库存",[["主营业务成本",600]],[["库存商品",600]]]]],["初","收入","赊销和结转成本","已交付且控制权转移，收款权无条件，货款1000元未收，成本700元，不考虑税。",[["确认收入：未收的钱形成应收",[["应收账款",1000]],[["主营业务收入",1000]]],["结转：成本与已确认收入对应",[["主营业务成本",700]],[["库存商品",700]]]]],["初","费用","销售宣传费","本期销售部门的广告宣传服务已经完成，费用450元通过银行结清，不考虑税。",[["服务已经取得，是当期销售费用",[["销售费用",450]],[["银行存款",450]]]]],["初","利润","期末结转本年利润","期末主营业务收入3000元、主营业务成本1800元、管理费用400元，演示这三项期末结转。",[["收入结入本年利润",[["主营业务收入",3000]],[["本年利润",3000]]],["费用结入本年利润，结转后利润贷余800",[["本年利润",2200]],[["主营业务成本",1800],["管理费用",400]]]]],["初","财务报告","只做银行余额调节","银行已收企业未收的款项尚未取得入账凭据，仅编制余额调节表。",[["余额调节表本身不是记账凭证；仅编表不作分录。",[],[]]]],["初","产品成本","完工入库","已归集生产成本6800元，全部对应本月验收完工的商品，无在产品。",[["从生产过程转为完工库存",[["库存商品",6800]],[["生产成本",6800]]]]],["初","产品成本","分配制造费用","本月累计制造费用3000元，其中甲产品应分配1800，乙产品1200。",[["将间接制造费用分入产品成本",[["生产成本—甲",1800],["生产成本—乙",1200]],[["制造费用",3000]]]]],["初","政府会计基础","财政直接支付办公费（双分录）","事业单位使用财政直接支付方式支付办公费300元，属纳入部门预算管理的现金收支，本年度指标，已收到直接支付入账通知书。",[["财务会计：行政管理办公支出，本例以事业单位本级日常管理为例",[["单位管理费用",300]],[["财政拨款收入",300]]],["预算会计：同一事项单独做预算账",[["事业支出",300]],[["财政拨款预算收入",300]]]]],["中","存货","合同部分与非合同部分减值","现有存货100件，单位成本10元，其中60件有合同，单位可变现净值12元，未签合同40件的单位可变现净值8元，无旧准备。",[["分别比较，不用合同组的有利价差抵消另一组减值：40×2＝80",[["资产减值损失",80]],[["存货跌价准备",80]]]]],["中","固定资产","改造前转入在建工程","符合资本化改造条件；设备原价10000元，累计折旧3000元，无减值，仅写转改造。",[["净值7000转入在建工程，原价和累计折旧清出",[["在建工程",7000],["累计折旧",3000]],[["固定资产",10000]]]]],["中","无形资产","研发费用化及资本化","研究阶段工资2000元；开发阶段达到资本化条件后工资3000元；开发成功达到预定用途，无其他支出。",[["归集：两阶段不能混在一起",[["研发支出—费用化支出",2000],["研发支出—资本化支出",3000]],[["应付职工薪酬",5000]]],["期末费用化支出转出",[["管理费用",2000]],[["研发支出—费用化支出",2000]]],["达到用途后转无形资产",[["无形资产",3000]],[["研发支出—资本化支出",3000]]]]],["中","投资性房地产","公允价值模式期末升值","采用公允价值模式，期初已有账面价值10000元，期末公允价值10800元。",[["公允价值模式不作本例折旧，价值变化800计当期损益",[["投资性房地产—公允价值变动",800]],[["公允价值变动损益",800]]]]],["中","长期股权投资和合营安排","权益法确认净利润份额","投资方持有30%并有重大影响。被投资方按权益法调整后的当期净利润10000元，无未实现内部交易等后续调整。",[["30%×10000＝3000，权益法下投资账面增加",[["长期股权投资—损益调整",3000]],[["投资收益",3000]]]]],["中","长期股权投资和合营安排","共同经营分担费用","合同约定各方直接享有资产并承担负债，确定为共同经营；本企业应分担当期行政费用2000元并银行支付。",[["确认自己负担的份额，不采用权益法只记投资收益",[["管理费用",2000]],[["银行存款",2000]]]]],["中","资产减值","机器计提减值","机器测试前账面价值9000元；处置费用后公允价值7000元，预计未来现金流量现值7500元。",[["可收回金额取两者较高值7500，损失1500",[["资产减值损失",1500]],[["固定资产减值准备",1500]]]]],["中","金融资产和金融负债","摊余成本债权投资的实际利息","普通债券期初摊余成本10000元、面值11000元、实际年利率6%、票面年利率5%，分期付息。本例仅确认本期利息，不涉及信用减值。",[["实际利息600，票息550，50增加摊余成本",[["应收利息",550],["债权投资—利息调整",50]],[["投资收益",600]]]]],["中","金融资产和金融负债","其他权益工具投资公允价值变动","非交易性权益工具在初始确认时已不可撤销指定为公允价值变动计入其他综合收益，本期公允价值上升900元。",[["指定类别的这一变动进其他综合收益",[["其他权益工具投资—公允价值变动",900]],[["其他综合收益",900]]]]],["中","职工薪酬","生产与行政工资计提","本期生产工人工资6000元、行政人员工资2000元，尚未支付，不涉及代扣款。",[["用工形成负债；生产部分进生产成本，行政部分进期间费用",[["生产成本",6000],["管理费用",2000]],[["应付职工薪酬—工资",8000]]]]],["中","股份支付","权益结算股份支付","向管理人员授予权益结算奖励，处于等待期，本期应确认的服务成本已计算为1200元。",[["取得管理服务；权益结算形成资本公积，不是现金负债",[["管理费用",1200]],[["资本公积—其他资本公积",1200]]]]],["中","借款费用","施工期专门借款利息资本化","专门用于自建厂房，已满足资本化开始条件且不需暂停；本期利息900元，闲置资金没有收益，期末尚未支付。",[["符合条件的利息进入厂房建造成本",[["在建工程",900]],[["应付利息",900]]]]],["中","或有事项","售后质保预计负债","保证类质保（不是单独履约义务），现时义务很可能流出且能可靠计量，最佳估计500元。",[["符合预计负债条件，同时确认销售费用",[["销售费用",500]],[["预计负债",500]]]]],["中","收入","按履约进度确认收入","合同以时段履约，符合该条件并可可靠量进度。交易价格10000元，进度30%，前期未确认，本月履约对应的收款权尚附有额外条件，不考虑税。",[["累计收入3000；收款权非无条件，记合同资产",[["合同资产",3000]],[["主营业务收入",3000]]]]],["中","政府补助","资产类补助总额法","符合确认条件的设备补助6000元已到账，选总额法，设备随后投入使用；本期应分摊补助600元，与日常活动相关。",[["收到：按总额法先记递延收益",[["银行存款",6000]],[["递延收益",6000]]],["分摊：与日常活动相关，按例计其他收益",[["递延收益",600]],[["其他收益",600]]]]],["中","非货币性资产交换","有商业实质的设备交换","用账面原价10000、折旧4000的设备换入另一台设备；有商业实质，公允价值均可靠且均为7000，无补价、无税费。",[["先转出旧设备净值",[["固定资产清理",6000],["累计折旧",4000]],[["固定资产—换出设备",10000]]],["取得新设备，处置差额1000计损益",[["固定资产—换入设备",7000]],[["固定资产清理",6000],["资产处置损益",1000]]]]],["中","债务重组","债务人以现金结清折让后的债务","协议已生效并支付900元，账面应付账款1000元完全解除，不涉及其他对价。",[["清偿义务1000；以现金方式结清的差额100计入投资收益",[["应付账款",1000]],[["银行存款",900],["投资收益",100]]]]],["中","所得税费用","确认递延所得税负债","固定资产账面价值12000、计税基础10000，差异来自计入损益的正常事项，不适用确认例外；反转税率25%，无期初余额。",[["应纳税暂时性差异2000×25%＝500",[["所得税费用",500]],[["递延所得税负债",500]]]]],["中","外币折算","期末普通外币应收款升值","外币应收款1000美元，原按7.00入账；期末汇率7.10，不涉及资本化及套期。",[["同一货币性应收款折人民币增加100，形成汇兑收益",[["应收账款",100]],[["财务费用—汇兑差额",100]]]]],["中","租赁","承租人初始确认","普通租赁，不适用简化豁免。开始日未付租赁付款额现值10000，已在开始日付款1000；无激励、初始直接费用和复原义务。",[["使用权成本为已付款与未付付款现值之和11000",[["使用权资产",11000]],[["租赁负债（净额）",10000],["银行存款",1000]]]]],["中","持有待售和终止经营","持有待售分类与计量","设备原价10000、累计折旧3000，无旧减值。已符合持有待售分类条件，公允价值减出售费用为6500。",[["按原账面价值7000转分类",[["持有待售资产",7000],["累计折旧",3000]],[["固定资产",10000]]],["与净售价孰低，确认减值500",[["资产减值损失",500]],[["持有待售资产减值准备",500]]]]],["中","企业合并与合并财务报表","合并层面抵销内部往来","母公司对全资子公司应收4000元，子公司对应应付4000元，均确认且金额相等，未计坏账准备。",[["合并工作底稿：集团不能欠自己；不改个别账",[["应付账款",4000]],[["应收账款",4000]]]]],["中","企业合并与合并财务报表","非同控合并商誉","以12000元取得子公司100%，购买日可辨认净资产公允价值10000，无其他事项。只求商誉。",[["合并层面商誉为2000。不把商誉直接录入母公司个别账，也不把净资产差额写成完整抵销分录。",[],[]]]],["中","会计政策、估计与差错","折旧年限变动","取得新信息后合理修订固定资产剩余使用年限，并非前期差错。题设本月新计折旧200元，设备用于行政。",[["会计估计变更用未来适用法，按新估计计提本月折旧，不追改前期",[["管理费用",200]],[["累计折旧",200]]]]],["中","资产负债表日后事项","日后证实报告日已有赔偿义务","财报批准报出前判决证实报告日已有赔偿义务，报告日预计负债已记800元，新证据表明报告日应为1000元。仅示调整中将补提200元计入报告年度损益这一环节，忽略所得税。",[["报告年度调整口径：原条件在报告日已存在，补记200；实务结账后处理还涉及以前年度损益调整及报表更新",[["营业外支出（报告年度）",200]],[["预计负债",200]]]]],["中","政府会计","同级财政实拨资金到账","事业单位采用财政实拨资金方式，收到本年度同级财政拨款8000元入银行，纳入部门预算管理。",[["财务会计：确认财政拨款收入",[["银行存款",8000]],[["财政拨款收入",8000]]],["预算会计：记录预算收入及货币资金",[["资金结存—货币资金",8000]],[["财政拨款预算收入",8000]]]]],["中","民间非营利组织会计","非限定性捐赠到账","民间非营利组织确认收到无对价、无用途或时间限制的现金捐赠1200元，款存银行。",[["不是企业营业收入，按民非制度确认捐赠收入",[["银行存款",1200]],[["捐赠收入—非限定性收入",1200]]]]]];
+const CASES=[["初","会计基础","现金盘亏和责任赔偿","盘点少351元，查明前转待处理。批准后责任人赔300元，其余51元是日常管理原因，赔款尚未到账。",[["发现：少的是库存现金",[["待处理财产损溢",351]],[["库存现金",351]]],["批准：责任赔偿是应收而非收现",[["其他应收款",300],["管理费用",51]],[["待处理财产损溢",351]]]]],["初","会计基础","现金盘盈原因不明","盘点发现现金多120元。批准后查无原因。",[["发现：现金实有数增加",[["库存现金",120]],[["待处理财产损溢",120]]],["批准：无法查明原因",[["待处理财产损溢",120]],[["营业外收入",120]]]]],["初","资产","现金存银行","把现钞1000元送存企业银行账户，已入账。",[["现金转成银行存款，总资产不变",[["银行存款",1000]],[["库存现金",1000]]]]],["初","资产","开银行汇票","将20000元转入银行，用于办理银行汇票。",[["一般存款转为有特定用途的银行汇票存款",[["其他货币资金—银行汇票",20000]],[["银行存款",20000]]]]],["初","资产","代垫运费与收回","A 用银行转账代 B 垫付运费425元，约定向 B 收回。B 后来全额转账归还。",[["A 垫付：形成对 B 的应收款",[["其他应收款—B",425]],[["银行存款",425]]],["A 收回：冲掉前一笔应收款，不是收入",[["银行存款",425]],[["其他应收款—B",425]]]]],["初","资产","应收账款改收票据","客户以面值8000元的商业汇票抵偿已入账应收账款。",[["收款权仍在，只改成以票据为凭据",[["应收票据",8000]],[["应收账款",8000]]]]],["初","资产","预付供应商货款","银行转账预付供应商材料款3500元，尚未收到材料。",[["取得要求对方交货的权利",[["预付账款",3500]],[["银行存款",3500]]]]],["初","资产","核销坏账","经批准核销一笔600元应收账款，该笔已足额计提坏账准备。",[["用已计提准备冲销应收款，不再重复确认损失",[["坏账准备",600]],[["应收账款",600]]]]],["初","资产","应收股利收到","以前已确认应收股利300元，本期银行到账。",[["收款只是将应收股利转为银行存款",[["银行存款",300]],[["应收股利",300]]]]],["初","资产","应收利息收到","分期付息债券的已确认应收利息500元到银行。",[["旧的应收利息转为银行存款",[["银行存款",500]],[["应收利息",500]]]]],["初","资产","交易性金融资产取得与期末下跌","以银行存款支付2000元买交易性金融资产，价款含已宣告未领取的现金股利120元；另付交易费5元，不考虑税。期末公允价值1860元。",[["取得：成本2000−120＝1880，另付5是交易费",[["交易性金融资产—成本",1880],["应收股利",120],["投资收益",5]],[["银行存款",2005]]],["期末：1860和1880比较，下降20",[["公允价值变动损益",20]],[["交易性金融资产—公允价值变动",20]]]]],["初","资产","交易性金融资产出售","成本800，账上已累计公允价值上升100，整笔以950出售，款项入银行，无其他费用。",[["处置：账面余额900，实际售价950，差额50",[["银行存款",950]],[["交易性金融资产—成本",800],["交易性金融资产—公允价值变动",100],["投资收益",50]]]]],["初","资产","购材料已入库（进项可抵扣）","一般纳税人购入材料，实际成本法、材料已入库，价款1000元，合规凭证注明可抵扣进项税130元，合计1130元由银行付清。",[["进项税可抵扣，不计入原料成本",[["原材料",1000],["应交税费—应交增值税（进项税额）",130]],[["银行存款",1130]]]]],["初","资产","原材料用于生产","领用已入库原材料2400元，全部用于某产品直接生产。",[["材料转入产品成本，不是行政费用",[["生产成本",2400]],[["原材料",2400]]]]],["初","资产","计划成本采购入库","采购材料实际成本900元，不考虑税；已银行付清，随后验收入库，计划成本1000元。",[["采购：先记录实际采购成本",[["材料采购",900]],[["银行存款",900]]],["入库：按计划价入库；节约100记成本差异贷方",[["原材料",1000]],[["材料采购",900],["材料成本差异",100]]]]],["初","资产","委托加工发出材料","将账面成本2000元原材料发给受托方加工，仅考核发料阶段。",[["企业仍拥有材料，转到委托加工环节",[["委托加工物资",2000]],[["原材料",2000]]]]],["初","资产","一次摊销低值易耗品","行政部门领用已入库低值易耗品600元，企业采用一次转销法。",[["领用时将该低值易耗品成本一次计入管理费用",[["管理费用",600]],[["周转材料—低值易耗品",600]]]]],["初","资产","存货跌价及转回","期末成本1000元、可变现净值800元，没有旧准备。下期仍持有该批货，可变现净值回升至950元。",[["第一次：1000−800＝200",[["资产减值损失",200]],[["存货跌价准备",200]]],["第二次：仅转回150，账面价值回到950",[["存货跌价准备",150]],[["资产减值损失",150]]]]],["初","资产","设备购入与折旧计提","银行付12000元购入无需安装的行政设备，已达到预定可使用状态；后续某月应计折旧200元。不考虑税。",[["购入：取得固定资产",[["固定资产",12000]],[["银行存款",12000]]],["折旧：行政部门使用，进管理费用",[["管理费用",200]],[["累计折旧",200]]]]],["初","资产","设备出售","设备原价10000元，累计折旧6000元，无减值，银行收到净售价4500元，无税及清理费。",[["转清理：账面价值4000",[["固定资产清理",4000],["累计折旧",6000]],[["固定资产",10000]]],["收售价",[["银行存款",4500]],[["固定资产清理",4500]]],["结转：出售形成的净收益500",[["固定资产清理",500]],[["资产处置损益",500]]]]],["初","资产","无形资产行政摊销","行政使用的有限年限软件本月应摊销500元。",[["确认行政耗用，以累计摊销反映价值减少",[["管理费用",500]],[["累计摊销",500]]]]],["初","资产","长期待摊费用摊销","已计入长期待摊费用的行政办公相关支出，本月按已确定方案摊销700元。",[["本月受益部分才转入费用",[["管理费用",700]],[["长期待摊费用",700]]]]],["初","负债","应付账款偿还","银行转账付清以前已确认的材料货款2500元。",[["冲掉旧债，不能重复确认采购",[["应付账款",2500]],[["银行存款",2500]]]]],["初","负债","以商业汇票清偿欠货款","开出面值10000元的商业汇票抵付已入账货款。",[["应付账款变成应付票据，不是立即付现金",[["应付账款",10000]],[["应付票据",10000]]]]],["初","负债","计提与发放工资","行政人员当月工资5000元；之后全额银行发放。练习不考虑代扣税费。",[["计提：形成费用和应付工资",[["管理费用",5000]],[["应付职工薪酬—工资",5000]]],["发放：银行付款清偿旧负债",[["应付职工薪酬—工资",5000]],[["银行存款",5000]]]]],["初","负债","短借计息与偿还","短期借款本月借款费用80元，不符合资本化条件，先计提；稍后付同笔利息。",[["计提：当期费用与应付利息同时增加",[["财务费用",80]],[["应付利息",80]]],["支付：冲旧利息不重复记费用",[["应付利息",80]],[["银行存款",80]]]]],["初","负债","缴纳以前已确认的增值税","银行缴纳上期已转入未交增值税明细的500元。",[["缴税清偿旧负债，不再确认本期税额",[["应交税费—未交增值税",500]],[["银行存款",500]]]]],["初","负债","确认应交消费税","销售应税消费品，已按题意计算本期消费税200元，仅写确认消费税。",[["这里考核销售环节消费税，税费负债增加",[["税金及附加",200]],[["应交税费—应交消费税",200]]]]],["初","负债","按面值发行普通债券","银行收到面值与发行价均为10000元的债券款，无发行费用和特殊条款。",[["融资取得钱，同时承担还债义务",[["银行存款",10000]],[["应付债券—面值",10000]]]]],["初","所有者权益","股东出资与资本溢价","有限责任公司收到投资款15000元，投资人在注册资本中份额10000元，无其他事项。",[["份额内形成实收资本，超出部分进资本公积",[["银行存款",15000]],[["实收资本",10000],["资本公积—资本溢价",5000]]]]],["初","所有者权益","宣告与支付现金股利","股东会已批准分配现金股利2000元，随后银行支付。",[["批准：由未分配利润向股东分配",[["利润分配—应付现金股利或利润",2000]],[["应付股利",2000]]],["支付：冲减应付股利",[["应付股利",2000]],[["银行存款",2000]]]]],["初","所有者权益","提取法定盈余公积","按题意从净利润中提取法定盈余公积1000元，金额已核定。",[["所有者权益内部调拨",[["利润分配—提取法定盈余公积",1000]],[["盈余公积—法定盈余公积",1000]]]]],["初","收入","先收钱后发货","客户预付货款1000元转入企业银行，后续商品控制权全部转移，成本600元，不考虑税。",[["预收：履约之前是负债",[["银行存款",1000]],[["合同负债",1000]]],["交货：履约后确认收入",[["合同负债",1000]],[["主营业务收入",1000]]],["结成本：售出商品离开库存",[["主营业务成本",600]],[["库存商品",600]]]]],["初","收入","赊销和结转成本","已交付且控制权转移，收款权无条件，货款1000元未收，成本700元，不考虑税。",[["确认收入：未收的钱形成应收",[["应收账款",1000]],[["主营业务收入",1000]]],["结转：成本与已确认收入对应",[["主营业务成本",700]],[["库存商品",700]]]]],["初","费用","销售宣传费","本期销售部门的广告宣传服务已经完成，费用450元通过银行结清，不考虑税。",[["服务已经取得，是当期销售费用",[["销售费用",450]],[["银行存款",450]]]]],["初","利润","期末结转本年利润","期末主营业务收入3000元、主营业务成本1800元、管理费用400元，演示这三项期末结转。",[["收入结入本年利润",[["主营业务收入",3000]],[["本年利润",3000]]],["费用结入本年利润，结转后利润贷余800",[["本年利润",2200]],[["主营业务成本",1800],["管理费用",400]]]]],["初","财务报告","只做银行余额调节","银行已收企业未收的款项尚未取得入账凭据，仅编制余额调节表。",[["余额调节表本身不是记账凭证；仅编表不作分录。",[],[]]]],["初","产品成本","完工入库","已归集生产成本6800元，全部对应本月验收完工的商品，无在产品。",[["从生产过程转为完工库存",[["库存商品",6800]],[["生产成本",6800]]]]],["初","产品成本","分配制造费用","本月累计制造费用3000元，其中甲产品应分配1800，乙产品1200。",[["将间接制造费用分入产品成本",[["生产成本—甲",1800],["生产成本—乙",1200]],[["制造费用",3000]]]]],["初","政府会计基础","财政直接支付办公费（双分录）","事业单位使用财政直接支付方式支付办公费300元，属纳入部门预算管理的现金收支，本年度指标，已收到直接支付入账通知书。",[["财务会计：行政管理办公支出，本例以事业单位本级日常管理为例",[["单位管理费用",300]],[["财政拨款收入",300]]],["预算会计：同一事项单独做预算账",[["事业支出",300]],[["财政拨款预算收入",300]]]]],["中","存货","合同部分与非合同部分减值","现有存货100件，单位成本10元，其中60件有合同，单位可变现净值12元，未签合同40件的单位可变现净值8元，无旧准备。",[["分别比较，不用合同组的有利价差抵消另一组减值：40×2＝80",[["资产减值损失",80]],[["存货跌价准备",80]]]]],["中","固定资产","改造前转入在建工程","符合资本化改造条件；设备原价10000元，累计折旧3000元，无减值，仅写转改造。",[["净值7000转入在建工程，原价和累计折旧清出",[["在建工程",7000],["累计折旧",3000]],[["固定资产",10000]]]]],["中","无形资产","研发费用化及资本化","研究阶段工资2000元；开发阶段达到资本化条件后工资3000元；开发成功达到预定用途，无其他支出。",[["归集：两阶段不能混在一起",[["研发支出—费用化支出",2000],["研发支出—资本化支出",3000]],[["应付职工薪酬",5000]]],["期末费用化支出转出",[["管理费用",2000]],[["研发支出—费用化支出",2000]]],["达到用途后转无形资产",[["无形资产",3000]],[["研发支出—资本化支出",3000]]]]],["中","投资性房地产","公允价值模式期末升值","采用公允价值模式，期初已有账面价值10000元，期末公允价值10800元。",[["公允价值模式不作本例折旧，价值变化800计当期损益",[["投资性房地产—公允价值变动",800]],[["公允价值变动损益",800]]]]],["中","长期股权投资和合营安排","权益法确认净利润份额","投资方持有30%并有重大影响。被投资方按权益法调整后的当期净利润10000元，无未实现内部交易等后续调整。",[["30%×10000＝3000，权益法下投资账面增加",[["长期股权投资—损益调整",3000]],[["投资收益",3000]]]]],["中","长期股权投资和合营安排","共同经营分担费用","合同约定各方直接享有资产并承担负债，确定为共同经营；本企业应分担当期行政费用2000元并银行支付。",[["确认自己负担的份额，不采用权益法只记投资收益",[["管理费用",2000]],[["银行存款",2000]]]]],["中","资产减值","机器计提减值","机器测试前账面价值9000元；处置费用后公允价值7000元，预计未来现金流量现值7500元。",[["可收回金额取两者较高值7500，损失1500",[["资产减值损失",1500]],[["固定资产减值准备",1500]]]]],["中","金融资产和金融负债","摊余成本债权投资的实际利息","普通债券期初摊余成本10000元、面值11000元、实际年利率6%、票面年利率5%，分期付息。本例仅确认本期利息，不涉及信用减值。",[["实际利息600，票息550，50增加摊余成本",[["应收利息",550],["债权投资—利息调整",50]],[["投资收益",600]]]]],["中","金融资产和金融负债","其他权益工具投资公允价值变动","非交易性权益工具在初始确认时已不可撤销指定为公允价值变动计入其他综合收益，本期公允价值上升900元。",[["指定类别的这一变动进其他综合收益",[["其他权益工具投资—公允价值变动",900]],[["其他综合收益",900]]]]],["中","职工薪酬","生产与行政工资计提","本期生产工人工资6000元、行政人员工资2000元，尚未支付，不涉及代扣款。",[["用工形成负债；生产部分进生产成本，行政部分进期间费用",[["生产成本",6000],["管理费用",2000]],[["应付职工薪酬—工资",8000]]]]],["中","股份支付","权益结算股份支付","向管理人员授予权益结算奖励，处于等待期，本期应确认的服务成本已计算为1200元。",[["取得管理服务；权益结算形成资本公积，不是现金负债",[["管理费用",1200]],[["资本公积—其他资本公积",1200]]]]],["中","借款费用","施工期专门借款利息资本化","专门用于自建厂房，已满足资本化开始条件且不需暂停；本期利息900元，闲置资金没有收益，期末尚未支付。",[["符合条件的利息进入厂房建造成本",[["在建工程",900]],[["应付利息",900]]]]],["中","或有事项","售后质保预计负债","保证类质保（不是单独履约义务），现时义务很可能流出且能可靠计量，最佳估计500元。",[["按主营商品随售质保确认对应成本和预计负债",[["主营业务成本",500]],[["预计负债",500]]]]],["中","收入","按履约进度确认收入","合同以时段履约，符合该条件并可可靠量进度。交易价格10000元，进度30%，前期未确认，本月履约对应的收款权尚附有额外条件，不考虑税。",[["累计收入3000；收款权非无条件，记合同资产",[["合同资产",3000]],[["主营业务收入",3000]]]]],["中","政府补助","资产类补助总额法","符合确认条件的设备补助6000元已到账，选总额法，设备随后投入使用；本期应分摊补助600元，与日常活动相关。",[["收到：按总额法先记递延收益",[["银行存款",6000]],[["递延收益",6000]]],["分摊：与日常活动相关，按例计其他收益",[["递延收益",600]],[["其他收益",600]]]]],["中","非货币性资产交换","有商业实质的设备交换","用账面原价10000、折旧4000的设备换入另一台设备；有商业实质，公允价值均可靠且均为7000，无补价、无税费。",[["先转出旧设备净值",[["固定资产清理",6000],["累计折旧",4000]],[["固定资产—换出设备",10000]]],["取得新设备，处置差额1000计损益",[["固定资产—换入设备",7000]],[["固定资产清理",6000],["资产处置损益",1000]]]]],["中","债务重组","债务人以现金结清折让后的债务","协议已生效并支付900元，账面应付账款1000元完全解除，不涉及其他对价。",[["清偿义务1000；以现金方式结清的差额100计入投资收益",[["应付账款",1000]],[["银行存款",900],["投资收益",100]]]]],["中","所得税费用","确认递延所得税负债","固定资产账面价值12000、计税基础10000，差异来自计入损益的正常事项，不适用确认例外；反转税率25%，无期初余额。",[["应纳税暂时性差异2000×25%＝500",[["所得税费用",500]],[["递延所得税负债",500]]]]],["中","外币折算","期末普通外币应收款升值","外币应收款1000美元，原按7.00入账；期末汇率7.10，不涉及资本化及套期。",[["同一货币性应收款折人民币增加100，形成汇兑收益",[["应收账款",100]],[["财务费用—汇兑差额",100]]]]],["中","租赁","承租人初始确认","普通租赁，不适用简化豁免。开始日未付租赁付款额现值10000，已在开始日付款1000；无激励、初始直接费用和复原义务。",[["使用权成本为已付款与未付付款现值之和11000",[["使用权资产",11000]],[["租赁负债（净额）",10000],["银行存款",1000]]]]],["中","持有待售和终止经营","持有待售分类与计量","设备原价10000、累计折旧3000，无旧减值。已符合持有待售分类条件，公允价值减出售费用为6500。",[["按原账面价值7000转分类",[["持有待售资产",7000],["累计折旧",3000]],[["固定资产",10000]]],["与净售价孰低，确认减值500",[["资产减值损失",500]],[["持有待售资产减值准备",500]]]]],["中","企业合并与合并财务报表","合并层面抵销内部往来","母公司对全资子公司应收4000元，子公司对应应付4000元，均确认且金额相等，未计坏账准备。",[["合并工作底稿：集团不能欠自己；不改个别账",[["应付账款",4000]],[["应收账款",4000]]]]],["中","企业合并与合并财务报表","非同控合并商誉","以12000元取得子公司100%，购买日可辨认净资产公允价值10000，无其他事项。只求商誉。",[["合并层面商誉为2000。不把商誉直接录入母公司个别账，也不把净资产差额写成完整抵销分录。",[],[]]]],["中","会计政策、估计与差错","折旧年限变动","取得新信息后合理修订固定资产剩余使用年限，并非前期差错。题设本月新计折旧200元，设备用于行政。",[["会计估计变更用未来适用法，按新估计计提本月折旧，不追改前期",[["管理费用",200]],[["累计折旧",200]]]]],["中","资产负债表日后事项","日后证实报告日已有赔偿义务","财报批准报出前判决证实报告日已有赔偿义务，报告日预计负债已记800元，新证据表明报告日应为1000元。仅示调整中将补提200元计入报告年度损益这一环节，忽略所得税。",[["报告年度调整口径：原条件在报告日已存在，补记200；实务结账后处理还涉及以前年度损益调整及报表更新",[["营业外支出（报告年度）",200]],[["预计负债",200]]]]],["中","政府会计","同级财政实拨资金到账","事业单位采用财政实拨资金方式，收到本年度同级财政拨款8000元入银行，纳入部门预算管理。",[["财务会计：确认财政拨款收入",[["银行存款",8000]],[["财政拨款收入",8000]]],["预算会计：记录预算收入及货币资金",[["资金结存—货币资金",8000]],[["财政拨款预算收入",8000]]]]],["中","民间非营利组织会计","非限定性捐赠到账","民间非营利组织确认收到无对价、无用途或时间限制的现金捐赠1200元，款存银行。",[["不是企业营业收入，按民非制度确认捐赠收入",[["银行存款",1200]],[["捐赠收入—非限定性收入",1200]]]]]];
+const LESSONS={"现金盘亏和责任赔偿":[["盘点发现短款","盘点时已经知道现金少了 351 元，责任还没查明。先让现金账与实物相符，再等批准结果决定谁承担。","盘亏额 351 元，先全额挂账。",["暂记这笔待查的短款，等待批准后分配。"],["钱柜里实有现金变少，账面现金也要减掉。"]],["批准后分清责任","责任人承诺赔款，但款项还没到账。企业先取得索赔权，日常管理造成的剩余部分由企业承担。","企业承担 351 − 300 ＝ 51 元。",["有权向责任人收回 300 元，尚不能增加现金。","管理原因造成的短款 51 元计入当期费用。"],["将之前挂账的 351 元全部转出，待处理余额归零。"]]],"现金盘盈原因不明":[["记录盘点多出的现金","盘点时先确认实物确实多了 120 元。尚不知道该退还给谁，不能在发现当天直接确认收益。","",["增加现金账面金额，使它与实际盘点数一致。"],["暂存未查明来源的现金溢余。"]],["批准后转作收入","经批准仍查不出原因，也没有确定的收款人。此时可以把暂存金额转作营业外收入。","",["借方转销发现盘盈时暂记的贷方余额。"],["企业取得了与日常销售无关的收益。"]]],"现金存银行":[["钱从哪里来，到哪里去","企业把自己的现钞送存银行。存款多了，钱柜里的现钞少了，企业拥有的资金总数不变。","银行存款增加 1,000 元，库存现金减少 1,000 元。",["银行已经入账，企业对银行的存款增加。"],["现钞已经交给银行，手头现金减少。"]]],"开银行汇票":[["把汇票资金单独核算","办汇票时，款项从普通存款账户转到专门用于银行汇票结算的账户。题目尚未发生采购或付款给供应商。","",["专用于银行汇票的资金增加，仍属于本企业。"],["普通银行账户可支配的存款减少。"]]],"代垫运费与收回":[["A 先替 B 付款","站在 A 的角度看。运费最终由 B 承担，A 只暂时付钱，并约定可以收回，因此形成一笔对 B 的债权。","A 垫了 425 元，B 此时欠 A 425 元。",["A 有权向 B 要回这笔独立代垫款。"],["转账已经完成，A 的银行账户少了钱。"]],["B 把钱还给 A","B 归还的正是前一步的垫款。A 收到银行转账的同时，这笔收款权随之消失，不再确认收入。","这笔垫款余额 425 − 425 ＝ 0 元。",["A 的银行账户实际收到 425 元。"],["B 已还清欠款，第一步记入借方的债权全部转销。"]]],"应收账款改收票据":[["普通债权换成票据","原来的货款已经入账。现在客户交来商业汇票，收款凭据变了，企业还要等票据到期收款。","票据面值与抵偿的货款均为 8,000 元。",["取得以票据为依据的收款权。"],["原来挂在客户名下的应收货款已由票据抵偿。"]]],"预付供应商货款":[["先付款，等待交货","材料还没有收到。企业付出的 3,500 元换来要求供应商交货的权利，暂时没有形成已入库原材料。","",["预付给供应商的款项增加，后续可以抵付采购价款。"],["本次转账使银行存款减少。"]]],"核销坏账":[["用已有准备核销坏账","题目有两个关键条件，核销获批且原来已经足额计提。此前计提时已确认损失，本次只把债权和对应准备一起冲掉。","应收款减少 600 元，抵减它的准备也减少 600 元，账面净额不变。",["坏账准备原为贷方余额，本次使用准备，借方冲减。"],["无法收回的债权从应收账款中转出。"]]],"应收股利收到":[["收回已确认的股利","确认应收股利和实际收款是两个时点。收益在前一时点已确认，现在只把应收权利转成银行存款。","",["银行实际收到这笔股利。"],["股利已收妥，原有收款权消失。"]]],"应收利息收到":[["收回到期利息","这笔利息以前已计入应收利息。现在收回的是到期利息，没有收回债券本金，也不再确认一次利息收益。","",["银行账户收到 500 元。"],["到期应收利息已经收回。"]]],"交易性金融资产取得与期末下跌":[["买入时拆开三笔金额","买价中包含已经宣告但尚未领取的股利，它能单独收回。交易性金融资产的交易费用在本期扣减投资收益。","资产成本 2,000 − 120 ＝ 1,880 元。银行实际支付 2,000 ＋ 5 ＝ 2,005 元。",["只把扣除已宣告股利后的买价计入投资成本。","保留单独领取 120 元现金股利的权利。","另付的 5 元交易费抵减当期投资收益。"],["付出了买价和额外交易费两部分现金。"]],["期末比较最新价值","期末要拿金融资产自身的账面价值比较，已拆出的应收股利和费用都不参加本次比较。","价值下降 1,880 − 1,860 ＝ 20 元。",["价格下跌带来当期损失，损益类科目记借方。"],["通过公允价值变动明细把账面价值调低到 1,860 元。"]]],"交易性金融资产出售":[["出售时先算账面价值","以前的上涨已计入这项资产的账面价值。出售时一次转出成本和累计变动，本次只确认卖价超出当前账面价值的部分。","账面价值 800 ＋ 100 ＝ 900 元。出售收益 950 − 900 ＝ 50 元。",["实际收到出售款 950 元。"],["转销已售资产的初始成本。","转销以前上涨形成的 100 元借方余额。","售价超过账面价值的 50 元增加当期收益。"]]],"购材料已入库（进项可抵扣）":[["把材料成本和进项税分开","题目已给定实际成本法、材料验收入库和进项税可抵扣三个条件。材料按不含可抵扣税额的成本入账，银行按实际付款总额减少。","材料价款 1,000 ＋ 可抵扣税额 130 ＝ 银行付款 1,130 元。",["已入库材料增加，材料成本只包括价款 1,000 元。","用进项税额明细记录允许抵扣的 130 元，将来可抵减相应销项税额。"],["按已经付给供应商的价税合计数转出存款。"]]],"原材料用于生产":[["跟着材料的用途走","原材料从仓库进入生产环节，能够直接归属于某一种产品。产品尚在生产，先把材料成本归集起来。","",["直接材料让该产品已归集的成本增加。"],["仓库持有的原材料按账面成本减少。"]]],"计划成本采购入库":[["采购时先记实际成本","采用计划成本法，付款时先归集实际发生的采购成本，等验收入库后再与计划成本比较。","采购实际支付 900 元。",["按实际支出归集待入库材料成本。"],["货款已从银行账户支付。"]],["验收入库时分出节约额","原材料按计划成本入账。计划金额高于实际采购成本，超出的部分需要用贷方差异抵减。","节约额 1,000 − 900 ＝ 100 元。入库材料实际成本仍为 900 元。",["按计划成本登记新入库的材料。"],["已验收入库，把上一步归集的实际采购成本转出。","实际成本低于计划成本，节约差异记贷方。"]]],"委托加工发出材料":[["把成本转到加工环节","发料给受托方加工，材料的所有权仍在本企业。只改变存货的存放和加工状态，不产生销售收入。","",["正在外单位加工的物资成本增加。"],["按发出材料的账面成本减少仓库原材料。"]]],"一次摊销低值易耗品":[["领用时一次转销","题目指定一次转销法，且使用者是行政部门。本次把领用物品的全部账面成本计入行政管理费用。","",["本期行政办公耗用了低值易耗品。"],["原在库低值易耗品的账面成本全部转出。"]]],"存货跌价及转回":[["首次确认跌价","把成本与可变现净值比较。货物只能实现 800 元净值，低于 1,000 元成本，且以前没有准备。","期末应有准备 1,000 − 800 ＝ 200 元，本次全额计提。",["价值下降使本期产生损失。"],["存货的抵减项目增加，存货账面价值降至 800 元。"]],["价值回升后转回","同一批货仍然在库，原来的减值因素部分消失。只转回超过当前需要的准备，不能把账面价值调到原成本以上。","应保留准备 1,000 − 950 ＝ 50 元。本次转回 200 − 50 ＝ 150 元。",["转回后，原有 200 元准备只剩 50 元。"],["转回的 150 元冲减当期减值损失。"]]],"设备购入与折旧计提":[["购入设备达到可用状态","设备无需安装且已达到预定可使用状态，购入时直接确认为固定资产。今后各期再按使用情况分摊成本。","",["企业取得可以长期使用的设备，按购入成本增加固定资产。"],["银行已付清 12,000 元购置款。"]],["行政部门使用设备","题设已给出后续某月应计折旧。行政部门使用设备，本月耗用的价值归入管理费用，计提时无需再次付款。","本期折旧 200 元。设备原价保持 12,000 元。",["行政部门本期承担 200 元使用成本。"],["累计折旧是固定资产的备抵科目，贷方累积折旧并降低账面净值。"]]],"设备出售":[["先清出旧设备","出售前先把原价和累计折旧同时转出，用固定资产清理归集尚未折旧的净额。","设备账面价值 10,000 − 6,000 ＝ 4,000 元。",["将待处置设备的剩余账面价值转入清理。","原来累计计提的折旧随设备一起转销。"],["整台设备已经退出使用，原价全额转出。"]],["收到出售款","银行到账的 4,500 元要和上一步的账面价值比较。先把售价记入清理账户，再确定最终损益。","",["出售设备收到的银行存款增加。"],["出售款抵减清理账户中归集的设备净值。"]],["结清处置收益","清理账户借方累计 4,000 元，贷方累计 4,500 元。贷方多出的部分就是出售净收益。","处置收益 4,500 − 4,000 ＝ 500 元。",["借记 500 元把清理账户的贷方余额结平。"],["将这次处置的净收益计入当期损益。"]]],"无形资产行政摊销":[["把软件成本分到使用期间","软件使用年限有限，行政部门本月使用了它。题目已给出当月摊销额，按该金额分配成本即可。","",["软件为行政管理服务，本月应承担相应费用。"],["累计摊销增加，软件的账面净值相应减少。"]]],"长期待摊费用摊销":[["把本期受益部分转入费用","款项以前已作为长期待摊费用入账。这次只处理本月实际受益的部分，没有新的付款动作。","本期按方案摊销 700 元，未摊销余额相应减少 700 元。",["行政办公本月受益，确认当期管理费用。"],["原来留待以后分摊的资产减少。"]]],"应付账款偿还":[["结清以前的采购欠款","材料采购时已经确认过存货和应付账款。今天付款只需处理原有负债与资金，不能再增加一遍原材料。","",["公司欠供应商的款项减少，负债减少记借方。"],["银行已划出 2,500 元，存款减少。"]]],"以商业汇票清偿欠货款":[["把欠款换成票据义务","开出商业汇票后，企业改为到期按票据付款。原来的货款结清了，但新的票据付款义务仍在。","应付账款减少 10,000 元，应付票据增加 10,000 元，负债总额不变。",["抵销原来欠供应商的应付货款。"],["企业承担按票据面值到期付款的新义务。"]]],"计提与发放工资":[["先确认这个月的工资","员工本月已经提供劳动，应由本月承担成本。工作用于行政管理，即使尚未打款，也要先确认所欠工资。","",["本月行政管理工作发生了人工费用。"],["公司对员工负有支付 5,000 元工资的义务。"]],["发工资时还清负债","上一步已确认了费用。这次从银行付清全部工资，只处理企业欠员工的钱和实际付款。","已计提 5,000 − 已发放 5,000 ＝ 余额 0 元。",["职工收到工资后，原来记录的工资负债减少。"],["银行账户实际划出整笔工资。"]]],"短借计息与偿还":[["确认本月利息","资金在本月已经使用，利息也随之发生。题目明确不符合资本化条件，所以这 80 元归入当期损益。","",["为使用借款发生的利息增加本期财务费用。"],["利息尚未付清，本例通过应付利息归集这项义务。"]],["支付已经计提的利息","本次付的是之前挂账的利息。按题目分录采用银行付款，借款本金在两步中都没有变化。","",["归还 80 元利息，注销相应负债。"],["银行账户付出 80 元，不再重复确认财务费用。"]]],"缴纳以前已确认的增值税":[["缴清上期未交税额","题中强调上期已转入未交增值税明细。税款负债以前已经确认，本次按原明细冲销即可。","",["已缴纳的 500 元减少尚欠的增值税。"],["银行划出实际缴纳的税款。"]]],"确认应交消费税":[["确认本次销售产生的消费税","销售环节产生了由企业负担的消费税。题中已经给出税额，现在只确认应交税款，还没有付款。","",["销售应税消费品带来的税费计入当期税金及附加。"],["企业新增向税务机关缴税的义务。"]]],"按面值发行普通债券":[["发行价与面值相同","企业向债券持有人筹资，需要在以后偿还本金。发行价格与面值相同，且没有发行费，无需确认初始利息调整。","实收款 10,000 − 面值 10,000 ＝ 差额 0 元。",["债券认购款已经进入银行账户。"],["企业承担按债券面值偿还本金的义务。"]]],"股东出资与资本溢价":[["出资额按注册资本份额拆分","收到的钱全部来自股东投入。有限责任公司按约定的注册资本份额记实收资本，多投入的部分作为资本溢价。","资本溢价 15,000 − 10,000 ＝ 5,000 元。",["银行收到股东实际投入的全部资金。"],["投资人在注册资本中所占的 10,000 元增加实收资本。","超出注册资本份额的 5,000 元增加资本公积。"]]],"宣告与支付现金股利":[["批准分红后先挂应付款","股东会批准了现金股利分配方案，企业已经负有支付义务。分的是形成的利润，不能计入当期经营费用。","",["从可供分配的利润中划出 2,000 元用于向股东分配。"],["股东尚未收到款项，公司新增应付股利。"]],["向股东付款","实际付款时，分配方案已经入账。此时只需要把原来确认的应付股利结清。","",["企业对股东的这笔股利负债消失。"],["银行实际划出 2,000 元现金股利。"]]],"提取法定盈余公积":[["从净利润中提取公积","该金额已核定。企业把部分可供分配利润转作法定盈余公积，资金仍在企业内部，所有者权益总额不变。","可供分配部分减少 1,000 元，法定盈余公积增加 1,000 元。",["借方记录本次从利润中提取的金额。"],["留存收益中法定盈余公积的余额增加。"]]],"先收钱后发货":[["收到货款，尚未交货","客户先付款时，商品控制权还没有转移。企业已经拿到钱，也承担着以后交付商品的责任。","",["预收货款使企业银行存款增加。"],["企业尚欠客户约定的商品，形成合同负债。"]],["商品交付，确认收入","企业完成约定的履约义务，客户取得商品控制权。钱在上一步已经收到，此时不再借记银行存款。","",["交付义务已经履行，冲销此前记录的合同负债。"],["主营商品销售已经完成，确认 1,000 元销售收入。"]],["同时结转已售商品成本","商品交给客户后应从库存转出。题目给出该批商品成本 600 元，成本和售价要分开使用。","本笔销售毛利 1,000 − 600 ＝ 400 元。",["售出商品的账面成本进入当期主营业务成本。"],["企业不再控制这批商品，按其成本减少库存。"]]],"赊销和结转成本":[["货款未到也能确认收入","题目同时给出已交付、控制权转移、收款权无条件。销售已经完成，客户只是稍后付款，所以形成应收账款。","",["对客户取得一项无条件的收款权。"],["按已转移商品的交易价格确认主营业务收入。"]],["把已售部分从库存转出","确认销售收入后，把已交付商品的账面成本归入同一期的销售成本。有没有收到钱不改变这一步。","销售毛利 1,000 − 700 ＝ 300 元。",["确认本次销售实际耗用的 700 元商品成本。"],["仓库中的商品按账面成本减少。"]]],"销售宣传费":[["判断广告服务由谁受益","宣传服务在本期完成，用于销售推广，款项也在本期结清。因此当期确认销售费用，不需要继续挂预付款。","",["本期销售推广活动发生 450 元费用。"],["结算广告服务费使银行存款减少。"]]],"期末结转本年利润":[["把收入结到本年利润","主营业务收入平时在贷方累积。期末用相反方向把原余额结清，转入本年利润，便于集中计算本期成果。","",["借记原有收入余额，将收入科目结平。"],["收入带来的利润增加记入本年利润贷方。"]],["把成本和费用一起结转","主营业务成本和管理费用原来都是借方余额。用贷方转出，借方汇入本年利润，从前一步的收入中扣除。","合计转出 1,800 ＋ 400 ＝ 2,200 元。这三项形成贷方净额 3,000 − 2,200 ＝ 800 元。",["成本费用减少本期利润，合计记入借方。"],["转出并结清已归集的 1,800 元销售成本。","转出并结清已归集的 400 元管理费用。"]]],"只做银行余额调节":[["区分核对余额和登记账簿","银行已经代收，企业还没有取得收款凭据。编表时在企业账面余额一侧加上这笔银行已收、企业未收的款项，便于与银行对账。","只对调节表作调整。本步不写分录，取得有效凭据并查清用途后再登记。",[],[]]],"完工入库":[["产品由生产环节进入仓库","这批产品已完工验收入库，期末没有在产品。以前归集的 6,800 元生产成本全部随着产成品转入库存，尚未发生销售。","完工成本 6,800 − 期末在产品成本 0 ＝ 6,800 元。",["验收入库的产成品按生产成本增加库存。"],["生产环节已结清的产品成本从本账户转出。"]]],"分配制造费用":[["将共同费用分给受益产品","车间间接费用原先集中归集，现在按题目给出的份额转入甲、乙产品。分配时没有发生第二笔新支出。","核对分配额 1,800 ＋ 1,200 ＝ 3,000 元。",["甲产品承担的 1,800 元计入自身成本。","乙产品承担的 1,200 元计入自身成本。"],["本月待分配的制造费用全部转出。"]]],"财政直接支付办公费（双分录）":[["财务会计看发生的费用","事业单位本级管理部门使用办公服务，财政用当年预算指标直接支付给供应方。按收到的通知入账，款项不经过本单位银行账户。","",["本级管理活动承担 300 元办公费用。"],["财政以本年度拨款替单位支付，确认财政拨款收入。"]],["预算会计看预算执行","同一笔业务纳入部门预算管理，预算会计也要记录这笔收支。两套记录反映同一事项的不同方面。","两套账各记录 300 元，实际办公支出仍是 300 元。",["事业单位发生纳入预算管理的实际支出。"],["本年度财政拨款形成相应预算收入。"]]],"合同部分与非合同部分减值":[["先分组，再分别比较","有合同的 60 件每件可变现净值为 12 元，高于成本 10 元，不计提也不调高存货价值。未签合同的 40 件每件只能收回 8 元，需单独计提准备。","有合同组减值为 0。无合同组 40 ×（10 − 8）＝ 80 元。",["无合同部分的价值下降使当期损失增加。"],["用备抵科目将存货账面价值调低 80 元。"]]],"改造前转入在建工程":[["把设备净值交给改造项目","这次改造符合资本化条件。转入改造时用原价减已有折旧，先把旧资产和对应折旧从原账户清出。","改造前净值 10,000 − 3,000 ＝ 7,000 元。",["以尚未耗用的 7,000 元作为改造项目的起点。","转销原设备已有的折旧余额，避免重复扣减。"],["将设备原价 10,000 元从固定资产账户转出。"]]],"研发费用化及资本化":[["按研发阶段分别归集工资","研究阶段的成本要费用化。开发阶段从符合资本化条件时起，符合条件的支出可以构成未来资产的成本。两部分都欠付给研发人员。","本次应付工资 2,000 ＋ 3,000 ＝ 5,000 元。",["研究阶段的工资先归入费用化支出。","达标后发生的开发工资归入资本化支出。"],["两阶段已发生的工资合计形成对职工的负债。"]],["转出应费用化的部分","到期末，研究阶段的 2,000 元须进入本期损益。开发成功也不能把早先应费用化的部分重新算入资产。","",["当期管理费用增加 2,000 元。"],["清空先前归集的费用化支出。"]],["达到预定用途时确认资产","开发项目已成功且达到预定用途。此时只将已符合资本化条件的累计成本确认为无形资产。","研发工资总额 5,000 元，其中费用化 2,000 元，形成资产 3,000 元。",["企业取得了可供使用的无形资产。"],["将开发阶段累积的资本化支出转出。"]]],"公允价值模式期末升值":[["按期末公允价值调账","题目采用公允价值模式。在没有其他账面变动的前提下，期末将账面价值调至公允价值，本例不用另算折旧。","应调增 10,800 − 10,000 ＝ 800 元。",["通过公允价值变动明细调高投资性房地产的账面价值。"],["本期升值形成收益，计入当期损益。"]]],"权益法确认净利润份额":[["按权益法分享调整后利润","投资方具有重大影响，按权益法核算。被投资方赚取利润时，投资方按持股比例确认应享有的份额，无需等到对方分红。","应享有利润 10,000 × 30% ＝ 3,000 元。",["享有的净资产份额增加，调高长期股权投资账面价值。"],["确认本期按权益法享有的投资收益。"]]],"共同经营分担费用":[["只记自己承担的费用","共同经营中，各方直接享有相关权利、承担义务。题目已确定本企业应分担 2,000 元行政费用，按这部分金额入账。","",["本企业承担的行政管理支出增加。"],["这笔份额已从本企业银行账户付出。"]]],"机器计提减值":[["比较出售与继续使用两条途径","处置费用后的公允价值代表出售能收回的金额，未来现金流量现值代表继续使用能收回的金额。取两者较高者，再与机器账面价值比较。","可收回金额取 7,000 与 7,500 的较大值 7,500 元。减值损失 9,000 − 7,500 ＝ 1,500 元。",["账面价值超出可收回金额的部分确认为当期损失。"],["增加固定资产减值准备，将机器账面净值减至 7,500 元。"]]],"摊余成本债权投资的实际利息":[["分开计算投资收益和票息","按一个完整计息年度、期末已到付息日且尚未收款理解。实际利率决定投资收益，票面利率决定应收的合同利息。两者的差额调整投资账面余额。","投资收益 10,000 × 6% ＝ 600 元。应收票息 11,000 × 5% ＝ 550 元。差额 600 − 550 ＝ 50 元。",["到付息日形成按票面约定收取 550 元的权利。","实际收益大于票息，差额 50 元增加摊余成本。"],["按期初摊余成本和实际利率确认 600 元收益。"]]],"其他权益工具投资公允价值变动":[["根据初始指定确定升值去向","该非交易性权益工具在初始确认时已明确指定，公允价值变动计入其他综合收益。即使本期升值，也不计入本期投资收益。","本期公允价值上升 900 元，调整金额就是 900 元。",["持有的权益工具投资账面价值提高。"],["按题定分类把未实现的升值记入其他综合收益。"]]],"生产与行政工资计提":[["看工资分别服务于谁","生产工人的劳动直接形成产品，行政人员的劳动服务于日常管理。两笔用工用途不同，企业对员工的付款义务可以合并反映。","应付职工薪酬 6,000 ＋ 2,000 ＝ 8,000 元。",["生产工人工资进入产品的直接人工成本。","行政人员工资作为当期管理费用。"],["工资尚未发放，形成 8,000 元薪酬负债。"]]],"权益结算股份支付":[["先看奖励用什么结算","题目采用权益结算，管理人员正在等待期内提供服务。本期服务成本已给出，企业以自身权益工具作为对价，无须确认现金结算负债。","",["取得本期管理服务，计入管理费用。"],["通过资本公积记录以权益工具换取服务形成的权益增加。"]]],"施工期专门借款利息资本化":[["把符合条件的利息计入工程","专门借款用于自建厂房，已经进入资本化期间且无须暂停。建设期间符合条件的借款费用构成厂房成本。","资本化金额 900 − 闲置资金收益 0 ＝ 900 元。",["厂房仍在建设，符合条件的利息增加在建工程成本。"],["本例按当期应付未付利息处理，记录应承担的付款义务。"]]],"售后质保预计负债":[["识别随商品销售承担的保证责任","本例按主营商品销售处理。质保只保证商品达到约定质量，不构成单独的服务。已有现时义务，支出很可能发生且可以可靠估计，应在本期确认成本和预计负债。","按题目给出的最佳估计确认 500 元，尚未实际支付维修费。",["依据《企业会计准则解释第18号》，将这项保证成本计入主营商品的营业成本。"],["对未来维修支出承担现时义务，金额或发生时间仍有不确定性。"]]],"按履约进度确认收入":[["先算履约收入，再看收款条件","合同按时段履约且进度可以可靠计量，已完成的部分可以确认收入。由于还要满足额外条件才能收款，当前取得的是合同资产。","累计应确认 10,000 × 30% ＝ 3,000 元。减去前期已确认 0 元，本期确认 3,000 元。",["已履约但收款仍附条件，增加合同资产。"],["按本期实际完成的履约进度确认主营业务收入。"]]],"资产类补助总额法":[["取得补助时先递延","补助与设备有关，已满足确认条件且采用总额法。收到补助时保留设备的原计量金额，将需要以后分期确认的补助先记入递延收益。","",["补助实际到账，银行存款增加。"],["把应由以后各期分摊的 6,000 元先确认为递延收益。"]],["随设备使用分期确认","设备开始投入使用，本期应分摊额已给出。因为补助与日常活动相关，分摊部分计入其他收益。","本次分摊 600 元，递延收益尚余 6,000 − 600 ＝ 5,400 元。",["转出本期已满足收益确认条件的份额。"],["确认本期与日常活动相关的政府补助收益。"]]],"有商业实质的设备交换":[["先清出换出的旧设备","题设交换具有商业实质且公允价值可以可靠计量。计算处置损益前，先确定旧设备尚未折旧的账面价值。","旧设备净值 10,000 − 4,000 ＝ 6,000 元。",["将旧设备的剩余价值归入清理账户。","将已经计提的折旧同步转销。"],["换出的设备按原价从账上移除。"]],["确认换入设备和处置差额","双方公允价值相同，无补价和税费。新设备按 7,000 元入账，换出旧设备的公允价值高于其账面价值，形成处置收益。","本次处置收益 7,000 − 6,000 ＝ 1,000 元。",["取得的新设备按本题确定的交换价值增加。"],["转出上一步记入清理账户的 6,000 元净值。","换出设备的公允价值超过净值，确认 1,000 元收益。"]]],"债务人以现金结清折让后的债务":[["从债务人角度看清偿","债权人同意收取 900 元后解除全部 1,000 元债务。这里按银行转账结清、只用货币资金清偿的情形分析。债务减少额超过实际付款额，差额形成重组收益。","解除债务 1,000 − 实际支付 900 ＝ 收益 100 元。",["全部现时义务已解除，原应付账款要按 1,000 元完整冲销。"],["仅按实际付出的 900 元减少银行存款。","以货币资金清偿形成的 100 元差额计入投资收益。"]]],"确认递延所得税负债":[["判断这项差异将来要不要多交税","固定资产账面价值高于计税基础。未来收回账面价值时，可用于税前扣除的金额相对较小，因此存在应纳税暂时性差异。","暂时性差异 12,000 − 10,000 ＝ 2,000 元。2,000 × 25% ＝ 500 元，期初为零，本期全额确认。",["原事项影响损益，相应递延所得税影响计入所得税费用。"],["预计未来转回时增加的所得税义务确认为负债。"]]],"期末普通外币应收款升值":[["先看外币金额有没有变化","仍然只能收回 1,000 美元。由于它是货币性应收项目，期末要用给定的期末汇率重新折算人民币账面金额。","原折合 1,000 × 7.00 ＝ 7,000 元。期末折合 1,000 × 7.10 ＝ 7,100 元。汇兑收益 100 元。",["按人民币计量的应收账款增加 100 元。"],["汇兑收益在财务费用的贷方反映，抵减本期费用。"]]],"承租人初始确认":[["区分已付款和未来还要付的钱","普通租赁在开始日确认使用权资产。已经付出的 1,000 元形成资产成本，但已付款部分不再计入待偿还的租赁负债。","使用权资产初始成本 10,000 ＋ 1,000 ＝ 11,000 元。按题给现值列示租赁负债净额。",["取得在租赁期内使用标的资产的权利。"],["只对尚未支付的租赁付款额按现值确认义务。","开始日已经支付的 1,000 元减少银行存款。"]]],"持有待售分类与计量":[["先把原资产改列为持有待售","设备已满足分类条件。先计算分类前的账面价值，再将原价和对应折旧一起转出，便于进行后续计量比较。","分类前账面价值 10,000 − 3,000 ＝ 7,000 元。",["将设备原账面价值转入持有待售资产。","冲销设备原有的累计折旧。"],["原设备从固定资产类别中按原价转出。"]],["比较账面价值和预计净售价","分类后比较原账面价值与公允价值减出售费用后的净额。后者只有 6,500 元，需要把账面价值调低。","应确认的减值 7,000 − 6,500 ＝ 500 元。",["资产预期可收回的金额下降，形成当期损失。"],["增加持有待售资产的减值准备，列报净额降至 6,500 元。"]]],"合并层面抵销内部往来":[["把母子公司视为一个整体","母公司的债权与子公司的债务是同一笔内部往来。合并报表只保留对集团外部的权利和义务，因此两边要同时抵销。","内部应收和应付各抵销 4,000 元。本例没有坏账准备需要另行抵销。",["从合并数字中扣掉子公司对母公司的应付款。"],["从合并数字中扣掉母公司对子公司的应收款。仅用于合并工作底稿。"]]],"非同控合并商誉":[["先确定商誉的计算范围","本例属于非同一控制下的企业合并，取得 100% 股权。将合并成本与购买日取得的可辨认净资产公允价值份额比较，正差额形成合并层面的商誉。","可辨认净资产份额 10,000 × 100% ＝ 10,000 元。商誉 12,000 − 10,000 ＝ 2,000 元。",[],[]]],"折旧年限变动":[["区分新估计与旧差错","新信息改变了对剩余使用寿命的估计。按未来适用法从变更当期起采用新估计，以前依据当时合理信息计提的折旧保持不变。","题目已给出新估计下的本月折旧 200 元，不再补算过去月份。",["设备由行政部门使用，本期折旧计入管理费用。"],["本月折旧累积到资产的备抵账户，固定资产净值下降。"]]],"日后证实报告日已有赔偿义务":[["判断新证据证明的是哪个期间","判决在财报批准报出前作出，证实报告日已经存在赔偿义务。因此应调整报告年度金额，只补确认不足的部分。","应确认 1,000 − 原已确认 800 ＝ 需补提 200 元。下列仅展示报告年度损益影响，不是结账后完整调整凭证。",["以报告年度损益归属示意，赔偿损失需增加 200 元。"],["按本题补提环节，将原有预计负债调增 200 元。实际结案及结账后处理需另作判断。"]]],"同级财政实拨资金到账":[["财务会计记录拨款到账","本题是财政实拨，资金进入了事业单位自己的银行账户。与财政直接替单位付款的情形相比，这里有真实的存款增加。","",["单位收到同级财政拨入的资金。"],["按本年度拨款确认财务会计收入。"]],["预算会计同步记录收入","该笔收款纳入部门预算管理。预算账要记录预算收入增加，并说明这笔资金以货币资金的形式结存。","两套账反映同一笔 8,000 元拨款，不能相加作为收款总额。",["收到的拨款使资金结存中的货币资金增加。"],["本年度同级财政拨款带来预算收入。"]]],"非限定性捐赠到账":[["识别捐赠的用途限制","民间非营利组织已收到无对价捐赠，捐赠人没有限定用途或使用时间。根据题设，将其归入非限定性捐赠收入。","",["收到的捐赠款存入单位银行账户。"],["确认无特定用途或时间限制的捐赠收入。"]]]};
 'use strict';
 const Book=(()=>{
 // 词表、科目与判断规则分开。金额一律按分存储，不把题目里的日期当金额。
@@ -603,61 +735,117 @@ function head(p,title,hint){
 }
 function ledgerLine(p,dir,name,amount,explain=''){
  const row=el(p,'div',undefined,'row');el(row,'b',dir+'：');
- const item=el(row,'span',name);if(explain)el(item,'small',explain);
- el(row,'span',Book.money(amount),'amt');
+ const posting=el(row,'div',undefined,'posting');
+ el(posting,'span',name,'account');
+ el(posting,'span',Book.money(amount),'amt');
+ if(explain)el(posting,'small',explain);
+}
+function sectionTitle(p,num,title){
+ const h=el(p,'h3',undefined,'section-title');
+ el(h,'span',num,'number');el(h,'span',title);
 }
 function entry(p,r,pair=false){
- facts(p,r.facts);el(p,'h3','先看科目增减');
+ sectionTitle(p,'01','业务事实');facts(p,r.facts);
+ sectionTitle(p,'02','科目分析');
  const cards=el(p,'div',undefined,'cards');
  for(const line of [r.d,r.c]){
   const n=el(cards,'div',undefined,'card');
-  el(n,'strong',line.full);el(n,'span',line.group+line.change+'，记'+line.dir+'方','tag');
+  el(n,'strong',line.full);
   el(n,'p',line.why);
+  el(n,'span',line.group+line.change+'，记'+line.dir+'方','tag');
  }
- el(p,'h3',r.type==='partial'?'借贷方向':'会计分录');
+ sectionTitle(p,'03',r.type==='partial'?'会计分录 · 金额待补':'会计分录');
  const ledger=el(p,'div',undefined,'ledger');
  for(const line of [r.d,r.c])ledgerLine(ledger,line.dir,line.full,r.amount);
  if(!pair&&r.note)el(p,'p',r.note,'note');
  if(r.question)el(p,'p',r.question,'bigask');
 }
-const groups=[
- [/^(?:累计折旧|累计摊销|坏账准备|存货跌价准备|固定资产减值准备|持有待售资产减值准备)/,'资产备抵',false],
- [/^(?:库存现金|银行存款|其他货币资金|应收|其他应收款|预付账款|交易性金融资产|原材料|库存商品|周转材料|委托加工物资|材料采购|持有待售资产|固定资产|在建工程|无形资产|长期待摊费用|投资性房地产|长期股权投资|债权投资|其他权益工具投资|合同资产|使用权资产)(?!清理|减值准备)/,'资产',true],
- [/^(?:应付|应交税费|短期借款|长期借款|合同负债|递延收益|递延所得税负债|预计负债|租赁负债)/,'负债',false],
- [/^(?:生产成本|制造费用)/,'成本',true],
- [/^(?:管理费用|销售费用|财务费用|税金及附加|主营业务成本|所得税费用|营业外支出|资产减值损失)/,'费用或损失',true],
- [/^(?:主营业务收入|其他收益|营业外收入|投资收益|公允价值变动损益|资产处置损益)/,'损益类科目',null],
- [/^(?:实收资本|资本公积|其他综合收益|盈余公积|利润分配|本年利润)/,'所有者权益类科目',null]
-];
-function explainCase(name,dir,reason){
- if(/合并工作底稿|政府会计|民间非营利/.test(reason))return '';
- const g=groups.find(([rx])=>rx.test(name));if(!g)return '';
- if(g[2]===null)return g[1];
- return g[1]+(g[2]===(dir==='借')?'增加或转入':'减少或转出');
+// 分析与答案分开。过渡、备抵、结转和抵销科目不能机械套用普通资产的增减方向。
+function accountNote(name,side,title){
+ const dr=side==='借';
+ if(title==='合并层面抵销内部往来')return dr?'抵销内部负债':'抵销内部债权';
+ if(name==='待处理财产损溢')return title.includes('盘亏')?(dr?'过渡科目 · 暂记短款':'过渡科目 · 转出短款'):(dr?'过渡科目 · 转出盘盈':'过渡科目 · 暂记盘盈');
+ if(name==='固定资产清理')return '过渡科目 · 清理收支与结转';
+ if(name==='材料成本差异')return '存货调整 · 节约差异';
+ if(name.startsWith('应交税费')&&name.includes('进项税额'))return '应交税费 · 可抵扣进项';
+ if(name==='本年利润')return dr?'本期利润减少':'本期利润增加';
+ if(/^利润分配/.test(name))return '所有者权益 · 利润分配';
+ if(/^资金结存/.test(name))return '预算结余 · 资金结存增加';
+ if(name==='事业支出')return '预算支出增加';
+ if(name==='财政拨款预算收入')return '预算收入增加';
+ if(name==='财政拨款收入'||name.startsWith('捐赠收入'))return '收入增加';
+ if(/^(累计折旧|累计摊销|坏账准备|存货跌价准备|固定资产减值准备|持有待售资产减值准备)/.test(name))return '资产备抵'+(dr?'减少':'增加');
+ if(/^(应付|应交税费|合同负债|递延收益|递延所得税负债|预计负债|租赁负债)/.test(name))return '负债'+(dr?'减少':'增加');
+ if(/^(生产成本|制造费用|研发支出)/.test(name))return '成本类 · '+(dr?'归集':'转出');
+ if(/^(实收资本|资本公积|盈余公积|其他综合收益)/.test(name))return '所有者权益'+(dr?'减少':'增加');
+ if(/^主营业务收入/.test(name))return dr?'收入结转':'收入增加';
+ if(/^(其他收益|营业外收入|投资收益|公允价值变动损益|资产处置损益)/.test(name))return dr?'当期收益减少':'当期收益增加';
+ if(name==='主营业务成本')return dr?'营业成本增加':'营业成本结转';
+ if(/^(营业外支出|资产减值损失)/.test(name))return dr?'损失增加':'损失转回';
+ if(/^(管理费用|销售费用|财务费用|税金及附加|所得税费用|单位管理费用)/.test(name))return dr?'费用增加':(title==='期末结转本年利润'?'费用结转':'费用减少');
+ if(/^(银行存款|库存现金|其他货币资金|应收|其他应收款|预付账款|交易性金融资产|原材料|材料采购|委托加工物资|周转材料|固定资产|长期待摊费用|库存商品|在建工程|无形资产|投资性房地产|长期股权投资|债权投资|其他权益工具投资|合同资产|使用权资产|持有待售资产)/.test(name))return '资产'+(dr?'增加':'减少');
+ return '根据题意判断';
 }
+const references={
+ '售后质保预计负债':['财政部《企业会计准则解释第18号》第二部分','https://kjs.mof.gov.cn/zhengcefabu/202412/P020241223624330738971.pdf#page=2'],
+ '财政直接支付办公费（双分录）':['财政部《政府会计准则制度解释第5号》第一部分','https://www.mof.gov.cn/gkml/caizhengwengao/wg2022/wg202211/202301/t20230111_3862831.htm'],
+ '日后证实报告日已有赔偿义务':['财政部《企业会计准则第29号》第五条','https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46219.htm'],
+ '债务人以现金结清折让后的债务':['财政部《企业会计准则第12号》第十条','https://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/201910/t20191028_3410789.htm']
+};
+for(const name of ['先收钱后发货','赊销和结转成本','按履约进度确认收入'])references[name]=['财政部《企业会计准则第14号——收入》','https://m.mof.gov.cn/zcfb/201707/P020170719328747835611.pdf'];
 function showCase(p,item){
  const [level,area,title,stem,steps]=item;
- el(p,'p',level+'级会计实务 · '+area,'case-head');head(p,title,'案例原题');el(p,'p',stem,'stem');
- steps.forEach(([reason,d,c],i)=>{
-  el(p,'h3',(i+1)+'. '+reason);
-  if(!d.length&&!c.length)return;
-  const grid=el(p,'div',undefined,'ledger');
-  for(const [side,rows] of [['借',d],['贷',c]])for(const [n,v] of rows)
-    ledgerLine(grid,side,n,Math.round(v*100),explainCase(n,side,reason+area));
+ const guide=LESSONS[title];
+ const intro=el(p,'header',undefined,'case-intro');
+ el(intro,'div',level+'级会计实务 · '+area,'case-head');el(intro,'h1',title);
+ const question=el(intro,'div',undefined,'problem');el(question,'strong','题目');el(question,'p',stem);
+ const nodes=[];
+ const stepsBar=steps.length>1?el(p,'div',undefined,'jump-links'):null;
+ steps.forEach(([,d,c],i)=>{
+  const [name,idea,math,dr,cr]=guide[i];
+  const part=el(p,'section',undefined,'solution');
+  const tag=steps.length>1?'第 '+(i+1)+' 步':'题目分析';
+  if(stepsBar)button(stepsBar,(i+1)+'  '+name,'jump',()=>part.scrollIntoView({block:'start'}));
+  el(part,'div',tag,'step-label');el(part,'h2',name);el(part,'p',idea,'reasoning');
+  if(math){
+   const calc=el(part,'div',undefined,'calculation');
+   el(calc,'strong',d.length?'金额推导':'本题结论');el(calc,'p',math);
+  }
+  if(!d.length&&!c.length){
+   el(part,'p',title==='非同控合并商誉'?'题目只求合并商誉，母公司个别账不单独登记这笔商誉。':'目前只需编制余额调节表，没有需要填写的借贷分录。','note');
+   return;
+  }
+  el(part,'h3','为什么这样记？','why-title');
+  const cards=el(part,'div',undefined,'cards case-cards');
+  for(const [dir,lines,explanations] of [['借',d,dr],['贷',c,cr]]){
+   lines.forEach(([account],j)=>{
+    const card=el(cards,'div',undefined,'card book-line');
+    el(card,'span',dir+'方',dir==='借'?'side debit':'side credit');
+    const body=el(card,'div',undefined,'account-body');
+    el(body,'strong',account);el(body,'p',explanations[j]);
+    el(body,'span',accountNote(account,dir,title)+'，记'+dir+'方','tag');
+   });
+  }
+  el(part,'h3',steps.length>1?'本步分录':title==='合并层面抵销内部往来'?'合并抵销分录':'会计分录','answer-title');
+  const ledger=el(part,'div',undefined,'ledger');
+  for(const [dir,lines] of [['借',d],['贷',c]])for(const [account,val] of lines)ledgerLine(ledger,dir,account,Math.round(val*100));
+  nodes.push(ledger);
  });
- el(p,'p','以上金额来自案例原题，只适用于题干列明的条件。','note');
+ if(references[title]){
+  const [label,url]=references[title];const ref=el(p,'a','查阅'+label+' ↗','citation');ref.href=url;ref.rel='noopener noreferrer';ref.target='_blank';
+ }
+ if(nodes.length){
+  const quick=el(intro,'div',undefined,'quick');
+  button(quick,'直接看分录 ↓','subtle',()=>nodes[0].scrollIntoView({block:'center'}));
+ }
+ const end=el(p,'div',undefined,'end-links');
+ const back=el(end,'a','← 返回'+level+'级案例','ref');back.href=level==='初'?'#basic':'#intermediate';
+ button(end,'回到题目 ↑','subtle',()=>window.scrollTo(0,0));
 }
 function libraryButton(p,title){
  const item=Book.library.get(Book.norm(title));
  if(!item)return;
- const d=el(p,'details',undefined,'note');
- el(d,'summary','参考案例 · '+title);
- d.addEventListener('toggle',()=>{
-  if(d.open&&!d.querySelector('.sample')){
-   const sample=el(d,'div',undefined,'sample');
-   showCase(sample,item);
-  }
- });
+ const a=el(p,'a','查看'+item[0]+'级案例 · '+title+' ↗','ref');a.href=linkFor(item);
 }
 function feedback(p,r){
  facts(p,r.facts);
@@ -685,10 +873,11 @@ function setForm(r){
  input.value=mode==='reply'?'':r?.type==='pair'?r.raw:(r?.raw||'');
 }
 function submit(text,independent=false){
- const r=Book.analyze(text,independent?null:last);last=r;
+ const r=Book.analyze(text,independent?null:last);
+ if(r.type==='case'){go(linkFor(r.caseItem));return}
+ last=r;
  setForm(r);result.replaceChildren();result.hidden=false;result.className='result '+r.type;
- if(r.type==='case')showCase(result,r.caseItem);
- else if(r.type==='pair'){
+ if(r.type==='pair'){
   head(result,r.title,'已确认关联');
   r.rows.forEach((v,i)=>{const box=el(result,'div',undefined,'part');el(box,'h3',(i?'第二笔 · ':'第一笔 · ')+v.title);entry(box,v,true)});
   el(result,'p',r.note,'note');
@@ -699,7 +888,7 @@ function submit(text,independent=false){
   head(result,r.title,r.type==='ask'?'待补充':'需核对');feedback(result,r);
   if(r.study)libraryButton(result,r.study);
  }
- if(result.getBoundingClientRect().top>innerHeight*.76)result.scrollIntoView({block:'start'});
+ if(result.getBoundingClientRect().top>innerHeight*.68||result.getBoundingClientRect().top<0)result.scrollIntoView({block:'start'});
 }
 function reset(){
  last=null;setForm(null);input.value='';result.replaceChildren();result.hidden=true;
@@ -709,23 +898,105 @@ input.addEventListener('keydown',e=>{if(!e.isComposing&&(e.ctrlKey||e.metaKey)&&
 $('clear').addEventListener('click',()=>{reset();input.focus()});
 $('edit').addEventListener('click',()=>{const raw=last?.raw||'';reset();input.value=raw;input.focus()});
 document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>submit(b.dataset.ex,b.dataset.ex!=='A收到B转入的运费425元')));
-const query=$('case-search'),level=$('case-level'),list=$('case-list');
-function populate(){
- list.replaceChildren();const needle=Book.norm(query.value).toLowerCase();
- const found=CASES.filter(c=>(!level.value||level.value===c[0])&&Book.norm(c.slice(1,4).join(' ')).toLowerCase().includes(needle));
- $('case-count').textContent=found.length+' 个案例';
- for(const item of found){
-  const b=button(list,item[2],'case-button',()=>{submit(item[2],true);result.scrollIntoView({block:'start'})});
-  el(b,'small',item[0]+'级 · '+item[1],'micro');
- }
- if(!found.length)el(list,'p','没有找到相符案例。可试试“存货”“工资”或“租赁”。','minor');
+const query=$('case-search'),area=$('case-area'),list=$('case-list'),detail=$('case-detail');
+const nav=[...document.querySelectorAll('nav [data-page]')];
+const levels={basic:'初',intermediate:'中'};
+const groups={basic:CASES.filter(c=>c[0]==='初'),intermediate:CASES.filter(c=>c[0]==='中')};
+const blank=()=>({q:'',area:'',y:0});
+const filters={basic:blank(),intermediate:blank()};
+let active='',routeKey='',practiceY=0;
+function linkFor(item){
+ const level=item[0]==='初'?'basic':'intermediate';
+ return '#'+level+'/'+(groups[level].indexOf(item)+1);
 }
-$('case-total').textContent=CASES.length+' 例';
-level.addEventListener('change',populate);query.addEventListener('input',populate);
-function bootstrap(){reset();level.value='';query.value='';$('cases').open=false;populate()}
-bootstrap();
-window.addEventListener('pageshow',e=>{if(e.persisted)bootstrap()});
-window.addEventListener('pagehide',()=>{reset();query.value='';level.value=''});
+function matches(level){
+ const f=filters[level],needle=Book.norm(f.q).toLowerCase();
+ return groups[level].filter(c=>(!f.area||c[1]===f.area)&&(!needle||Book.norm(c.slice(1,4).join(' ')).toLowerCase().includes(needle)));
+}
+function populate(){
+ if(!groups[active])return;
+ const f=filters[active];f.q=query.value;f.area=area.value;
+ const found=matches(active);
+ list.replaceChildren();
+ $('case-count').textContent=f.q||f.area?'找到 '+found.length+' 个案例':'全部案例';
+ $('case-clear').hidden=!f.q&&!f.area;
+ for(const item of found){
+  const num=groups[active].indexOf(item)+1;
+  const a=el(list,'a',undefined,'case-button');a.href=linkFor(item);
+  el(a,'span',String(num).padStart(2,'0'),'index-no');
+  const info=el(a,'div',undefined,'index-info');
+  el(info,'small',item[1]);el(info,'span',item[2]);
+ }
+ if(!found.length)el(list,'p','当前级别没有匹配的案例。请换个关键词或重置筛选。','minor empty');
+}
+function showIndex(level){
+ const all=groups[level];
+ $('library-title').textContent=levels[level]+'级案例库';
+ $('case-total').textContent=all.length+' 例';
+ query.value=filters[level].q;
+ area.replaceChildren();
+ el(area,'option','全部章节').value='';
+ for(const s of new Set(all.map(c=>c[1])))el(area,'option',s).value=s;
+ area.value=filters[level].area;populate();
+}
+function displayCase(level,item){
+ const back=$('back-list');back.href='#'+level;back.textContent='← 返回'+levels[level]+'级案例';
+ let subset=matches(level);
+ if(!subset.includes(item))subset=groups[level];
+ const i=subset.indexOf(item);
+ for(const [id,c] of [['prev-case',subset[i-1]],['next-case',subset[i+1]]]){
+  const a=$(id);if(c){a.href=linkFor(c);a.removeAttribute('aria-disabled')}
+  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+ }
+ showCase(detail,item);
+}
+function renderPage(force=false){
+ const match=location.hash.match(/^#(basic|intermediate)(?:\/([1-9]\d{0,2}))?$/);
+ const level=match?.[1]||'practice',item=match&&match[2]?groups[level][Number(match[2])-1]:null;
+ const key=item?linkFor(item):'#'+level;
+ if(!force&&routeKey===key)return;
+ if(!force){
+  if(active==='practice')practiceY=window.scrollY;
+  else if(active&&routeKey==='#'+active)filters[active].y=window.scrollY;
+ }
+ active=level;routeKey=key;
+ const home=level==='practice';
+ $('practice-page').hidden=!home;
+ $('library-page').hidden=home||!!item;
+ $('detail-page').hidden=!item;
+ $('scope').hidden=!home;
+ for(const a of nav){
+  const selected=a.getAttribute('data-page')===level;
+  a.classList.toggle('current',selected);
+  if(selected)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+ list.replaceChildren();detail.replaceChildren();
+ if(item)displayCase(level,item);
+ else if(!home)showIndex(level);
+ document.title=home?'分录练习册':(item?item[2]+' · ':'')+levels[level]+'级案例库 · 分录练习册';
+ const y=home?practiceY:item?0:filters[level].y;
+ window.scrollTo(0,y);
+}
+function go(hash){
+ if(location.hash!==hash)location.hash=hash;
+ renderPage();
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ e.preventDefault();go(a.getAttribute('href'));
+});
+window.addEventListener('hashchange',()=>renderPage());
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+area.addEventListener('change',populate);query.addEventListener('input',populate);
+$('case-clear').addEventListener('click',()=>{area.value='';query.value='';populate();query.focus()});
+function clearPageData(){
+ reset();practiceY=0;filters.basic=blank();filters.intermediate=blank();query.value='';area.value='';$('scope').open=false;
+}
+clearPageData();renderPage(true);
+window.addEventListener('pageshow',e=>{if(e.persisted){clearPageData();renderPage(true)}});
+window.addEventListener('pagehide',clearPageData);
 })();
 
 </script></body></html>
