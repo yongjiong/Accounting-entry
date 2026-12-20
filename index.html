@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>分录练习册 · 第四版</title>
+<style>
+:root{color-scheme:light;--ink:#1b322d;--muted:#51665f;--green:#145844;--line:#d8e2db;--paper:#fff;--wash:#edf5ef;--gold:#88581b;--focus:#137c5c}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f1;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{width:min(100%,900px);margin:auto;padding:36px 28px}
+.mast,.bar,.rowhead,.context,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast{border-top:3px solid var(--green);padding-top:12px;font-weight:650;font-size:.84rem;letter-spacing:.045em;color:var(--green)}
+.off{display:inline-flex;align-items:center;gap:7px;font-weight:500;letter-spacing:0}
+.off:before{content:"";width:7px;height:7px;border-radius:50%;background:#258052}
+h1,h2,h3,h4,p,ol{margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:.04em;line-height:1.28;margin:12px 0 4px}
+header p{color:var(--muted);margin-bottom:20px}
+form,.result,.cases{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px 22px;margin:0 0 14px}
+label{font-weight:680}
+textarea,input,button,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{background:none;border:0;border-radius:8px;padding:0}
+button:focus-visible,textarea:focus,summary:focus-visible,select:focus,input:focus{outline:3px solid #8ab9a6;outline-offset:2px}
+.entry{display:flex;align-items:stretch;gap:12px;margin:9px 0 11px}
+textarea{display:block;min-width:0;width:100%;height:84px;resize:vertical;min-height:74px;max-height:230px;line-height:1.6;padding:12px;border:1px solid #9ab1a5;border-radius:10px;background:#fdfefc}
+textarea::placeholder,input::placeholder{color:#647770}
+.primary{background:var(--green);border-radius:10px;padding:12px 24px;color:white;white-space:nowrap;font-weight:650;align-self:stretch}
+.primary:hover{background:#0e4938}
+.subtle,.subtle:hover,.minor,.micro,.context,.examples,footer{font-size:.86rem;color:var(--muted)}
+.subtle,.link{padding:3px 4px;color:var(--green);font-weight:550}
+.link{font-size:.9rem;text-decoration:underline;text-underline-offset:4px;display:inline-block}
+.subtle:hover,.link:hover{text-decoration:underline}
+.context{margin-top:8px;background:var(--wash);border-radius:8px;padding:6px 10px}
+.context span{min-width:0;white-space:pre-line}
+.context button{flex-shrink:0}
+.examples,.choices,.facts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chip,.choice{border:1px solid var(--line);border-radius:8px;padding:5px 11px;color:var(--green);background:white;line-height:1.5;text-align:left}
+.chip:hover,.choice:hover,.case-button:hover{background:var(--wash);border-color:#90b4a3}
+.result{scroll-margin-top:14px}
+h2{font-size:1.34rem;line-height:1.42}
+h3{font-size:1rem;margin:15px 0 7px}
+h4{font-size:1.02rem;margin:13px 0 5px}
+.facts{font-size:.9rem;color:var(--green);margin-top:8px}
+.fact{display:inline-block;background:var(--wash);padding:3px 10px;border-radius:6px}
+.bigask{font-size:1.08rem;font-weight:660;line-height:1.6;margin-top:9px}
+.choices{margin:12px 0 6px}
+.choice{border-color:#a5c1b3;padding:7px 13px;font-size:.94rem}
+.reason,.note,.minor{font-size:.9rem;line-height:1.7;margin-top:6px;color:var(--muted)}
+.note{margin-top:10px}
+.badge{display:inline-block;flex-shrink:0;font-size:.8rem;color:var(--green);background:var(--wash);border-radius:6px;padding:3px 8px}
+.stop,.ask{border-color:#dbceb1;background:#fffdf8}
+.stop h2,.ask h2{color:#765218}
+.stop .badge,.ask .badge{background:#f7eedb;color:#785622}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{background:#f3f7f3;border-radius:10px;padding:12px 14px}
+.card strong{display:block;font-size:1.01rem}
+.card p{font-size:.91rem;margin-top:3px;color:#384f46}
+.tag{font-size:.88rem;color:var(--green);font-weight:600}
+.ledger{border-top:1px solid #b9cdbf;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;border-bottom:1px solid var(--line);padding:8px 5px;align-items:baseline}
+.row b{color:var(--green)}
+.row .amt{font-weight:600}
+.row small{display:block;color:var(--muted);font-size:.8rem}
+.part+.part{margin-top:22px;border-top:2px solid var(--line);padding-top:15px}
+.part h3:first-child{color:var(--green);margin-top:0;font-size:1.1rem}
+.cases{padding:14px 21px}
+summary{font-weight:650;color:var(--green)}
+summary small{font-weight:500;margin-left:6px;color:var(--muted)}
+.controls{margin:12px 0;flex-wrap:wrap}
+.controls input,.controls select{font-size:.93rem;border:1px solid #a5b7ae;border-radius:8px;padding:8px 10px;background:white;max-width:100%;min-width:0}
+.controls input{flex:1 1 170px}
+.casegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px;max-height:340px;overflow:auto;margin-top:10px}
+.case-button{padding:9px 11px;background:white;color:var(--ink);border:1px solid var(--line);text-align:left;font-size:.92rem}
+.case-button small{display:block;color:var(--muted);font-size:.8rem}
+.case-head{font-size:.85rem;color:var(--green);margin-bottom:6px}
+.stem{margin-top:9px;background:#f3f7f3;padding:12px 15px;border-radius:9px}
+footer{padding:2px 4px}
+footer details{margin-bottom:5px}
+footer p{margin:6px 0}
+a{color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:570px){
+ main{padding:20px 13px}header p{margin-bottom:14px;font-size:.94rem}
+ form,.result,.cases{padding:14px}.entry{display:block}.primary{margin-top:8px;width:100%;padding:9px}
+ .examples{gap:6px}.chip{padding:5px 8px}.cards{grid-template-columns:1fr;gap:7px}
+ .row{font-size:.92rem;grid-template-columns:29px minmax(0,1fr) auto;padding:8px 1px;gap:4px}
+ .rowhead{align-items:flex-start;gap:8px}h2{font-size:1.16rem}
+ .row .amt{max-width:40vw;text-align:right}.controls{gap:7px}.card{padding:10px 12px}
+ .choices{gap:6px}.choice{font-size:.9rem}.context{font-size:.83rem}
+}
+</style>
+</head>
+<body><main>
+<header>
+<div class="mast"><span>会计实操 · 04</span><span class="off">本地离线 · 无 AI</span></div>
+<h1>分录练习册</h1>
+<p>用一句话写下发生的业务，看看钱往哪走，为什么记借方或贷方。</p>
+</header>
+<form id="form" autocomplete="off">
+<div class="bar"><label for="input" id="label">发生了什么？</label><button id="clear" class="subtle" type="button">清空重写</button></div>
+<div class="context" id="context" hidden><span id="previous"></span><button id="edit" class="subtle" type="button">改原句</button></div>
+<div class="entry"><textarea id="input" rows="2" required maxlength="320" placeholder="例如，A 代 B 付运费 425 元" spellcheck="false" autocomplete="off"></textarea><button id="submit" type="submit" class="primary">分析</button></div>
+<div class="examples"><span>试一笔</span>
+<button type="button" class="chip" data-ex="A代B 付运费 425元">代付运费</button>
+<button type="button" class="chip" data-ex="A收到B转入的运费425元">收到运费</button>
+<button type="button" class="chip" data-ex="我公司用银行转账向供应商结清前欠货款2000元">结清货款</button>
+<button type="button" class="chip" data-ex="计提本月行政人员工资5000元">计提工资</button>
+<button type="button" class="chip" data-ex="生产产品领用原材料2400元">生产领料</button>
+</div>
+</form>
+<section id="result" class="result" aria-live="polite" aria-atomic="true" hidden></section>
+<details class="cases" id="cases">
+<summary>初级与中级案例库 <small id="case-total"></small></summary>
+<p class="minor">按标题或题干查找。输入完整原题或标题时会标明案例来源，改动金额后按实际业务重新判断。</p>
+<div class="controls"><select id="case-level" aria-label="案例级别"><option value="">全部级别</option><option value="初">初级</option><option value="中">中级</option></select><input id="case-search" type="search" placeholder="搜索案例，例如存货、折旧、租赁" aria-label="搜索案例" autocomplete="off"></div>
+<span class="micro" id="case-count" aria-live="polite"></span>
+<div class="casegrid" id="case-list"></div>
+</details>
+<footer><details><summary>可以分析哪些业务？</summary>
+<p>常见练习包括代垫与归还、应收应付、银行存取、借款本金、预收预付、工资、办公和广告支出、材料采购与领用、完工入库、固定资产购入和计提折旧等。不同业务所需信息不同。</p>
+<p>一次写一笔，金额建议带“元”。同一笔代垫和收回可分两次提交，或各写一行。需要补充时，直接在原框补一句。想重新开始可点“清空重写”。按 Ctrl 或 ⌘ 加回车也可分析。</p>
+<p>案例库保留原题假设。多金额、税费、外币、分期等复杂条件通常只能查阅案例。默认从本企业视角，写明 A、B 时按页面列出的主体理解。金额按人民币计。</p>
+<p>参考原版所列的财政部考试大纲 <a href="https://kjs.mof.gov.cn/gongzuodongtai/202512/t20251225_3980176.htm" target="_blank" rel="noopener noreferrer">初级实务</a>、<a href="https://kjs.mof.gov.cn/zhengcefabu/202604/t20260409_3987210.htm" target="_blank" rel="noopener noreferrer">中级实务</a>。点击链接才会联网。</p></details>
+<p>仅供学习。输入只在当前页面中处理，不上传、不保存，刷新后清空。</p></footer>
+</main>
+<script id="engine">
+const CASES=[["初","会计基础","现金盘亏和责任赔偿","盘点少351元，查明前转待处理。批准后责任人赔300元，其余51元是日常管理原因，赔款尚未到账。",[["发现：少的是库存现金",[["待处理财产损溢",351]],[["库存现金",351]]],["批准：责任赔偿是应收而非收现",[["其他应收款",300],["管理费用",51]],[["待处理财产损溢",351]]]]],["初","会计基础","现金盘盈原因不明","盘点发现现金多120元。批准后查无原因。",[["发现：现金实有数增加",[["库存现金",120]],[["待处理财产损溢",120]]],["批准：无法查明原因",[["待处理财产损溢",120]],[["营业外收入",120]]]]],["初","资产","现金存银行","把现钞1000元送存企业银行账户，已入账。",[["现金转成银行存款，总资产不变",[["银行存款",1000]],[["库存现金",1000]]]]],["初","资产","开银行汇票","将20000元转入银行，用于办理银行汇票。",[["一般存款转为有特定用途的银行汇票存款",[["其他货币资金—银行汇票",20000]],[["银行存款",20000]]]]],["初","资产","代垫运费与收回","A 用银行转账代 B 垫付运费425元，约定向 B 收回。B 后来全额转账归还。",[["A 垫付：形成对 B 的应收款",[["其他应收款—B",425]],[["银行存款",425]]],["A 收回：冲掉前一笔应收款，不是收入",[["银行存款",425]],[["其他应收款—B",425]]]]],["初","资产","应收账款改收票据","客户以面值8000元的商业汇票抵偿已入账应收账款。",[["收款权仍在，只改成以票据为凭据",[["应收票据",8000]],[["应收账款",8000]]]]],["初","资产","预付供应商货款","银行转账预付供应商材料款3500元，尚未收到材料。",[["取得要求对方交货的权利",[["预付账款",3500]],[["银行存款",3500]]]]],["初","资产","核销坏账","经批准核销一笔600元应收账款，该笔已足额计提坏账准备。",[["用已计提准备冲销应收款，不再重复确认损失",[["坏账准备",600]],[["应收账款",600]]]]],["初","资产","应收股利收到","以前已确认应收股利300元，本期银行到账。",[["收款只是将应收股利转为银行存款",[["银行存款",300]],[["应收股利",300]]]]],["初","资产","应收利息收到","分期付息债券的已确认应收利息500元到银行。",[["旧的应收利息转为银行存款",[["银行存款",500]],[["应收利息",500]]]]],["初","资产","交易性金融资产取得与期末下跌","以银行存款支付2000元买交易性金融资产，价款含已宣告未领取的现金股利120元；另付交易费5元，不考虑税。期末公允价值1860元。",[["取得：成本2000−120＝1880，另付5是交易费",[["交易性金融资产—成本",1880],["应收股利",120],["投资收益",5]],[["银行存款",2005]]],["期末：1860和1880比较，下降20",[["公允价值变动损益",20]],[["交易性金融资产—公允价值变动",20]]]]],["初","资产","交易性金融资产出售","成本800，账上已累计公允价值上升100，整笔以950出售，款项入银行，无其他费用。",[["处置：账面余额900，实际售价950，差额50",[["银行存款",950]],[["交易性金融资产—成本",800],["交易性金融资产—公允价值变动",100],["投资收益",50]]]]],["初","资产","购材料已入库（进项可抵扣）","一般纳税人购入材料，实际成本法、材料已入库，价款1000元，合规凭证注明可抵扣进项税130元，合计1130元由银行付清。",[["进项税可抵扣，不计入原料成本",[["原材料",1000],["应交税费—应交增值税（进项税额）",130]],[["银行存款",1130]]]]],["初","资产","原材料用于生产","领用已入库原材料2400元，全部用于某产品直接生产。",[["材料转入产品成本，不是行政费用",[["生产成本",2400]],[["原材料",2400]]]]],["初","资产","计划成本采购入库","采购材料实际成本900元，不考虑税；已银行付清，随后验收入库，计划成本1000元。",[["采购：先记录实际采购成本",[["材料采购",900]],[["银行存款",900]]],["入库：按计划价入库；节约100记成本差异贷方",[["原材料",1000]],[["材料采购",900],["材料成本差异",100]]]]],["初","资产","委托加工发出材料","将账面成本2000元原材料发给受托方加工，仅考核发料阶段。",[["企业仍拥有材料，转到委托加工环节",[["委托加工物资",2000]],[["原材料",2000]]]]],["初","资产","一次摊销低值易耗品","行政部门领用已入库低值易耗品600元，企业采用一次转销法。",[["领用时将该低值易耗品成本一次计入管理费用",[["管理费用",600]],[["周转材料—低值易耗品",600]]]]],["初","资产","存货跌价及转回","期末成本1000元、可变现净值800元，没有旧准备。下期仍持有该批货，可变现净值回升至950元。",[["第一次：1000−800＝200",[["资产减值损失",200]],[["存货跌价准备",200]]],["第二次：仅转回150，账面价值回到950",[["存货跌价准备",150]],[["资产减值损失",150]]]]],["初","资产","设备购入与折旧计提","银行付12000元购入无需安装的行政设备，已达到预定可使用状态；后续某月应计折旧200元。不考虑税。",[["购入：取得固定资产",[["固定资产",12000]],[["银行存款",12000]]],["折旧：行政部门使用，进管理费用",[["管理费用",200]],[["累计折旧",200]]]]],["初","资产","设备出售","设备原价10000元，累计折旧6000元，无减值，银行收到净售价4500元，无税及清理费。",[["转清理：账面价值4000",[["固定资产清理",4000],["累计折旧",6000]],[["固定资产",10000]]],["收售价",[["银行存款",4500]],[["固定资产清理",4500]]],["结转：出售形成的净收益500",[["固定资产清理",500]],[["资产处置损益",500]]]]],["初","资产","无形资产行政摊销","行政使用的有限年限软件本月应摊销500元。",[["确认行政耗用，以累计摊销反映价值减少",[["管理费用",500]],[["累计摊销",500]]]]],["初","资产","长期待摊费用摊销","已计入长期待摊费用的行政办公相关支出，本月按已确定方案摊销700元。",[["本月受益部分才转入费用",[["管理费用",700]],[["长期待摊费用",700]]]]],["初","负债","应付账款偿还","银行转账付清以前已确认的材料货款2500元。",[["冲掉旧债，不能重复确认采购",[["应付账款",2500]],[["银行存款",2500]]]]],["初","负债","以商业汇票清偿欠货款","开出面值10000元的商业汇票抵付已入账货款。",[["应付账款变成应付票据，不是立即付现金",[["应付账款",10000]],[["应付票据",10000]]]]],["初","负债","计提与发放工资","行政人员当月工资5000元；之后全额银行发放。练习不考虑代扣税费。",[["计提：形成费用和应付工资",[["管理费用",5000]],[["应付职工薪酬—工资",5000]]],["发放：银行付款清偿旧负债",[["应付职工薪酬—工资",5000]],[["银行存款",5000]]]]],["初","负债","短借计息与偿还","短期借款本月借款费用80元，不符合资本化条件，先计提；稍后付同笔利息。",[["计提：当期费用与应付利息同时增加",[["财务费用",80]],[["应付利息",80]]],["支付：冲旧利息不重复记费用",[["应付利息",80]],[["银行存款",80]]]]],["初","负债","缴纳以前已确认的增值税","银行缴纳上期已转入未交增值税明细的500元。",[["缴税清偿旧负债，不再确认本期税额",[["应交税费—未交增值税",500]],[["银行存款",500]]]]],["初","负债","确认应交消费税","销售应税消费品，已按题意计算本期消费税200元，仅写确认消费税。",[["这里考核销售环节消费税，税费负债增加",[["税金及附加",200]],[["应交税费—应交消费税",200]]]]],["初","负债","按面值发行普通债券","银行收到面值与发行价均为10000元的债券款，无发行费用和特殊条款。",[["融资取得钱，同时承担还债义务",[["银行存款",10000]],[["应付债券—面值",10000]]]]],["初","所有者权益","股东出资与资本溢价","有限责任公司收到投资款15000元，投资人在注册资本中份额10000元，无其他事项。",[["份额内形成实收资本，超出部分进资本公积",[["银行存款",15000]],[["实收资本",10000],["资本公积—资本溢价",5000]]]]],["初","所有者权益","宣告与支付现金股利","股东会已批准分配现金股利2000元，随后银行支付。",[["批准：由未分配利润向股东分配",[["利润分配—应付现金股利或利润",2000]],[["应付股利",2000]]],["支付：冲减应付股利",[["应付股利",2000]],[["银行存款",2000]]]]],["初","所有者权益","提取法定盈余公积","按题意从净利润中提取法定盈余公积1000元，金额已核定。",[["所有者权益内部调拨",[["利润分配—提取法定盈余公积",1000]],[["盈余公积—法定盈余公积",1000]]]]],["初","收入","先收钱后发货","客户预付货款1000元转入企业银行，后续商品控制权全部转移，成本600元，不考虑税。",[["预收：履约之前是负债",[["银行存款",1000]],[["合同负债",1000]]],["交货：履约后确认收入",[["合同负债",1000]],[["主营业务收入",1000]]],["结成本：售出商品离开库存",[["主营业务成本",600]],[["库存商品",600]]]]],["初","收入","赊销和结转成本","已交付且控制权转移，收款权无条件，货款1000元未收，成本700元，不考虑税。",[["确认收入：未收的钱形成应收",[["应收账款",1000]],[["主营业务收入",1000]]],["结转：成本与已确认收入对应",[["主营业务成本",700]],[["库存商品",700]]]]],["初","费用","销售宣传费","本期销售部门的广告宣传服务已经完成，费用450元通过银行结清，不考虑税。",[["服务已经取得，是当期销售费用",[["销售费用",450]],[["银行存款",450]]]]],["初","利润","期末结转本年利润","期末主营业务收入3000元、主营业务成本1800元、管理费用400元，演示这三项期末结转。",[["收入结入本年利润",[["主营业务收入",3000]],[["本年利润",3000]]],["费用结入本年利润，结转后利润贷余800",[["本年利润",2200]],[["主营业务成本",1800],["管理费用",400]]]]],["初","财务报告","只做银行余额调节","银行已收企业未收的款项尚未取得入账凭据，仅编制余额调节表。",[["余额调节表本身不是记账凭证；仅编表不作分录。",[],[]]]],["初","产品成本","完工入库","已归集生产成本6800元，全部对应本月验收完工的商品，无在产品。",[["从生产过程转为完工库存",[["库存商品",6800]],[["生产成本",6800]]]]],["初","产品成本","分配制造费用","本月累计制造费用3000元，其中甲产品应分配1800，乙产品1200。",[["将间接制造费用分入产品成本",[["生产成本—甲",1800],["生产成本—乙",1200]],[["制造费用",3000]]]]],["初","政府会计基础","财政直接支付办公费（双分录）","事业单位使用财政直接支付方式支付办公费300元，属纳入部门预算管理的现金收支，本年度指标，已收到直接支付入账通知书。",[["财务会计：行政管理办公支出，本例以事业单位本级日常管理为例",[["单位管理费用",300]],[["财政拨款收入",300]]],["预算会计：同一事项单独做预算账",[["事业支出",300]],[["财政拨款预算收入",300]]]]],["中","存货","合同部分与非合同部分减值","现有存货100件，单位成本10元，其中60件有合同，单位可变现净值12元，未签合同40件的单位可变现净值8元，无旧准备。",[["分别比较，不用合同组的有利价差抵消另一组减值：40×2＝80",[["资产减值损失",80]],[["存货跌价准备",80]]]]],["中","固定资产","改造前转入在建工程","符合资本化改造条件；设备原价10000元，累计折旧3000元，无减值，仅写转改造。",[["净值7000转入在建工程，原价和累计折旧清出",[["在建工程",7000],["累计折旧",3000]],[["固定资产",10000]]]]],["中","无形资产","研发费用化及资本化","研究阶段工资2000元；开发阶段达到资本化条件后工资3000元；开发成功达到预定用途，无其他支出。",[["归集：两阶段不能混在一起",[["研发支出—费用化支出",2000],["研发支出—资本化支出",3000]],[["应付职工薪酬",5000]]],["期末费用化支出转出",[["管理费用",2000]],[["研发支出—费用化支出",2000]]],["达到用途后转无形资产",[["无形资产",3000]],[["研发支出—资本化支出",3000]]]]],["中","投资性房地产","公允价值模式期末升值","采用公允价值模式，期初已有账面价值10000元，期末公允价值10800元。",[["公允价值模式不作本例折旧，价值变化800计当期损益",[["投资性房地产—公允价值变动",800]],[["公允价值变动损益",800]]]]],["中","长期股权投资和合营安排","权益法确认净利润份额","投资方持有30%并有重大影响。被投资方按权益法调整后的当期净利润10000元，无未实现内部交易等后续调整。",[["30%×10000＝3000，权益法下投资账面增加",[["长期股权投资—损益调整",3000]],[["投资收益",3000]]]]],["中","长期股权投资和合营安排","共同经营分担费用","合同约定各方直接享有资产并承担负债，确定为共同经营；本企业应分担当期行政费用2000元并银行支付。",[["确认自己负担的份额，不采用权益法只记投资收益",[["管理费用",2000]],[["银行存款",2000]]]]],["中","资产减值","机器计提减值","机器测试前账面价值9000元；处置费用后公允价值7000元，预计未来现金流量现值7500元。",[["可收回金额取两者较高值7500，损失1500",[["资产减值损失",1500]],[["固定资产减值准备",1500]]]]],["中","金融资产和金融负债","摊余成本债权投资的实际利息","普通债券期初摊余成本10000元、面值11000元、实际年利率6%、票面年利率5%，分期付息。本例仅确认本期利息，不涉及信用减值。",[["实际利息600，票息550，50增加摊余成本",[["应收利息",550],["债权投资—利息调整",50]],[["投资收益",600]]]]],["中","金融资产和金融负债","其他权益工具投资公允价值变动","非交易性权益工具在初始确认时已不可撤销指定为公允价值变动计入其他综合收益，本期公允价值上升900元。",[["指定类别的这一变动进其他综合收益",[["其他权益工具投资—公允价值变动",900]],[["其他综合收益",900]]]]],["中","职工薪酬","生产与行政工资计提","本期生产工人工资6000元、行政人员工资2000元，尚未支付，不涉及代扣款。",[["用工形成负债；生产部分进生产成本，行政部分进期间费用",[["生产成本",6000],["管理费用",2000]],[["应付职工薪酬—工资",8000]]]]],["中","股份支付","权益结算股份支付","向管理人员授予权益结算奖励，处于等待期，本期应确认的服务成本已计算为1200元。",[["取得管理服务；权益结算形成资本公积，不是现金负债",[["管理费用",1200]],[["资本公积—其他资本公积",1200]]]]],["中","借款费用","施工期专门借款利息资本化","专门用于自建厂房，已满足资本化开始条件且不需暂停；本期利息900元，闲置资金没有收益，期末尚未支付。",[["符合条件的利息进入厂房建造成本",[["在建工程",900]],[["应付利息",900]]]]],["中","或有事项","售后质保预计负债","保证类质保（不是单独履约义务），现时义务很可能流出且能可靠计量，最佳估计500元。",[["符合预计负债条件，同时确认销售费用",[["销售费用",500]],[["预计负债",500]]]]],["中","收入","按履约进度确认收入","合同以时段履约，符合该条件并可可靠量进度。交易价格10000元，进度30%，前期未确认，本月履约对应的收款权尚附有额外条件，不考虑税。",[["累计收入3000；收款权非无条件，记合同资产",[["合同资产",3000]],[["主营业务收入",3000]]]]],["中","政府补助","资产类补助总额法","符合确认条件的设备补助6000元已到账，选总额法，设备随后投入使用；本期应分摊补助600元，与日常活动相关。",[["收到：按总额法先记递延收益",[["银行存款",6000]],[["递延收益",6000]]],["分摊：与日常活动相关，按例计其他收益",[["递延收益",600]],[["其他收益",600]]]]],["中","非货币性资产交换","有商业实质的设备交换","用账面原价10000、折旧4000的设备换入另一台设备；有商业实质，公允价值均可靠且均为7000，无补价、无税费。",[["先转出旧设备净值",[["固定资产清理",6000],["累计折旧",4000]],[["固定资产—换出设备",10000]]],["取得新设备，处置差额1000计损益",[["固定资产—换入设备",7000]],[["固定资产清理",6000],["资产处置损益",1000]]]]],["中","债务重组","债务人以现金结清折让后的债务","协议已生效并支付900元，账面应付账款1000元完全解除，不涉及其他对价。",[["清偿义务1000；以现金方式结清的差额100计入投资收益",[["应付账款",1000]],[["银行存款",900],["投资收益",100]]]]],["中","所得税费用","确认递延所得税负债","固定资产账面价值12000、计税基础10000，差异来自计入损益的正常事项，不适用确认例外；反转税率25%，无期初余额。",[["应纳税暂时性差异2000×25%＝500",[["所得税费用",500]],[["递延所得税负债",500]]]]],["中","外币折算","期末普通外币应收款升值","外币应收款1000美元，原按7.00入账；期末汇率7.10，不涉及资本化及套期。",[["同一货币性应收款折人民币增加100，形成汇兑收益",[["应收账款",100]],[["财务费用—汇兑差额",100]]]]],["中","租赁","承租人初始确认","普通租赁，不适用简化豁免。开始日未付租赁付款额现值10000，已在开始日付款1000；无激励、初始直接费用和复原义务。",[["使用权成本为已付款与未付付款现值之和11000",[["使用权资产",11000]],[["租赁负债（净额）",10000],["银行存款",1000]]]]],["中","持有待售和终止经营","持有待售分类与计量","设备原价10000、累计折旧3000，无旧减值。已符合持有待售分类条件，公允价值减出售费用为6500。",[["按原账面价值7000转分类",[["持有待售资产",7000],["累计折旧",3000]],[["固定资产",10000]]],["与净售价孰低，确认减值500",[["资产减值损失",500]],[["持有待售资产减值准备",500]]]]],["中","企业合并与合并财务报表","合并层面抵销内部往来","母公司对全资子公司应收4000元，子公司对应应付4000元，均确认且金额相等，未计坏账准备。",[["合并工作底稿：集团不能欠自己；不改个别账",[["应付账款",4000]],[["应收账款",4000]]]]],["中","企业合并与合并财务报表","非同控合并商誉","以12000元取得子公司100%，购买日可辨认净资产公允价值10000，无其他事项。只求商誉。",[["合并层面商誉为2000。不把商誉直接录入母公司个别账，也不把净资产差额写成完整抵销分录。",[],[]]]],["中","会计政策、估计与差错","折旧年限变动","取得新信息后合理修订固定资产剩余使用年限，并非前期差错。题设本月新计折旧200元，设备用于行政。",[["会计估计变更用未来适用法，按新估计计提本月折旧，不追改前期",[["管理费用",200]],[["累计折旧",200]]]]],["中","资产负债表日后事项","日后证实报告日已有赔偿义务","财报批准报出前判决证实报告日已有赔偿义务，报告日预计负债已记800元，新证据表明报告日应为1000元。仅示调整中将补提200元计入报告年度损益这一环节，忽略所得税。",[["报告年度调整口径：原条件在报告日已存在，补记200；实务结账后处理还涉及以前年度损益调整及报表更新",[["营业外支出（报告年度）",200]],[["预计负债",200]]]]],["中","政府会计","同级财政实拨资金到账","事业单位采用财政实拨资金方式，收到本年度同级财政拨款8000元入银行，纳入部门预算管理。",[["财务会计：确认财政拨款收入",[["银行存款",8000]],[["财政拨款收入",8000]]],["预算会计：记录预算收入及货币资金",[["资金结存—货币资金",8000]],[["财政拨款预算收入",8000]]]]],["中","民间非营利组织会计","非限定性捐赠到账","民间非营利组织确认收到无对价、无用途或时间限制的现金捐赠1200元，款存银行。",[["不是企业营业收入，按民非制度确认捐赠收入",[["银行存款",1200]],[["捐赠收入—非限定性收入",1200]]]]]];
+'use strict';
+const Book=(()=>{
+// 词表、科目与判断规则分开。金额一律按分存储，不把题目里的日期当金额。
+const acc={
+ bank:['银行存款','资产'],cash:['库存现金','资产'],other:['其他应收款','资产'],ar:['应收账款','资产'],
+ ap:['应付账款','负债'],short:['短期借款','负债'],long:['长期借款','负债'],contract:['合同负债','负债'],
+ admin:['管理费用','费用'],prep:['预付账款','资产'],inv:['原材料','资产'],prod:['生产成本','成本'],
+ sales:['销售费用','费用'],payroll:['应付职工薪酬—工资','负债'],factory:['制造费用','成本'],
+ divpay:['应付股利','负债'],divrec:['应收股利','资产'],intrec:['应收利息','资产'],stock:['库存商品','资产'],
+ fixed:['固定资产','资产'],depr:['累计折旧','资产备抵'],cost:['主营业务成本','费用'],revenue:['主营业务收入','收入'],
+ cap:['实收资本','所有者权益'],travel:['其他应收款','资产']
+};
+const money=x=>x==null?'金额待补':new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(x/100)+' 元';
+const norm=s=>String(s??'').normalize('NFKC').replace(/\s+/g,'').replace(/^[“"「]+|[”"」]+$/g,'').replace(/。$/,'');
+const library=new Map();
+for(const item of CASES)for(const alias of [item[2],item[3]])library.set(norm(alias),item);
+const lex={
+ bank:/银行存款|银行转账|银行转帐|银行账户|银行帐户|网银|银行汇款|通过银行|银行到账|银行已收|银行收到|银行收款|银行收回|银行已付|银行付款|银行付清|银行支付|转入银行|汇入银行|转账|转帐|汇款|款存银行|入银行|银行打款|银行结清|银行发放|银行划款|对公账户/,
+ cash:/库存现金|现金|现钞|付现|现付|现金收讫/,
+ freight:/运费|物流费|运输费|快递费|运杂费/,
+ old:/应收账款|应付账款|前欠|所欠|欠付|(?:先前|此前|原来|原先|上个月|上月|以前|之前|前期|上次|去年|早先).{0,8}(?:欠|赊销|赊购|已确认|已入账|挂账)|旧账|旧欠|欠.{0,8}的货款|拖欠|(?:上月|上个月|之前|前期|原来|上次|以前)(?:的)?(?:货款|欠款|赊销款)|(?:供应商|客户)欠款/,
+ receive:/收到|收回|收取|到账|已收|款到|转入|汇入|打入|打到|打进|转来|汇来|还给我|付给我|打给我|归还给我|收讫|回款|收到了/,
+ pay:/支付|付款|付清|付给|付了|付出|付现|已付|偿还|归还|还了|还清|转给|转出|打给|汇给|付讫|付掉|还给/,
+ close:/结清|结算|结掉|清偿|结了/,
+ advanced:/垫付|代垫|代付|垫款|垫了|垫的|垫钱|先垫|代.{1,12}付|(?:替|帮|为).{1,15}(?:付|垫)/,
+ past:/此前|上次|之前|先前|原先|原来|以前|早先|上个月|上月|前期|那笔|当时|前几天/,
+ channel:/走银行|通过银行|银行账户|银行到账|银行存款|银行转账|网银|转账|现金|现钞/
+};
+const digits='零一二三四五六七八九';
+function chinese(t){
+ t=t.replace(/[〇两壹贰叁肆伍陆柒捌玖拾佰仟]/g,x=>({〇:'零',两:'二',壹:'一',贰:'二',叁:'三',肆:'四',伍:'五',陆:'六',柒:'七',捌:'八',玖:'九',拾:'十',佰:'百',仟:'千'})[x]);
+ if(/^[零一二三四五六七八九]+$/.test(t))return Number([...t].map(x=>digits.indexOf(x)).join(''));
+ if(/[百千万][一二三四五六七八九]$/.test(t))return NaN;
+ function part(s){
+  if(!s)return 0;
+  if(!/^(?:[一二三四五六七八九]千)?(?:零?[一二三四五六七八九]百)?(?:零?[一二三四五六七八九]?十)?(?:零?[一二三四五六七八九])?$/.test(s))return NaN;
+  let num=0,b=null; for(const x of s){const d=digits.indexOf(x);if(d>=0)b=d;else{num+=(b??1)*({十:10,百:100,千:1000}[x]);b=null}}
+  return num+(b||0)
+ }
+ const [a,b,...rest]=t.split('万');
+ return rest.length?NaN:b==null?part(a):!a?NaN:part(a)*10000+part(b.replace(/^零/,''))
+}
+function amount(s){
+ const bad={err:'金额没有写清。请只写一个确切的人民币金额，例如 425 元或 1,200.50 元。'};
+ if(/[-−+÷×=~～%]|约(?:为|有)?(?:人民币)?[￥¥\d零一二三四五六七八九十两]|大概|大约|左右|上下|将近|超过|不到|至少|至多|余元|多元|以上|以下|[元块](?:钱)?[\d一二三四五六七八九十两零]+(?:角|分|毛)|\d\.\d{3,}|\d(?:千|百|万)[\d零一二三四五六七八九十两]|(?:一共|共计|合计).*各/.test(s))return bad;
+ const rx=/(?:人民币|RMB)?[¥￥]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?[万千百]?|[〇零一二三四五六七八九十两百千万壹贰叁肆伍陆柒捌玖拾佰仟]+)(?:元(?:整|正)?|块钱?)|[¥￥](?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?/gi;
+ const ms=[...s.matchAll(rx)];
+ if(ms.length>1)return {err:'发现多个金额。请一次分析一笔业务，分别写明每笔金额和用途。'};
+ let t=s,val=null;
+ if(ms.length){
+  const m=ms[0],tok=m[0].replace(/人民币|RMB|[¥￥,]|元[整正]?|块钱?/gi,'');
+  if(/[\d.,]$/.test(s.slice(0,m.index).replace(/,$/,'').slice(-1))&&m.index>0)return bad;
+  t=s.slice(0,m.index)+' '+s.slice(m.index+m[0].length);
+  if(/^\d/.test(tok)){
+   const mult={万:10000,千:1000,百:100}[tok.slice(-1)]||1;
+   const [a,b='']=tok.replace(/[万千百]/,'').split('.');
+   val=(Number(a)*100+Number(b.padEnd(2,'0')))*mult;
+  }else val=chinese(tok)*100;
+  if(!Number.isSafeInteger(val)||val<=0||val>1e14)return bad;
+ }
+ const extra=t.replace(/\d{4}年|\d{1,2}月|\d{1,2}[号日]|(?:\d+|[一二三四五六七八九十两]+)(?:个月|年期|年|台|件|批|公斤|吨|箱|个)|[A-Za-z]\d+(?=公司)/g,'');
+ if(/\d|[千佰仟万拾百]|[角毛]|[￥¥]|[一二三四五六七八九十两]分$/.test(extra))return bad;
+ return {t:t.replace(/ /g,''),val};
+}
+function channel(t){
+ const stripped=t.replace(/现金股利|现金折扣/g,'');
+ const b=lex.bank.test(stripped)||/走银行|汇到银行|银行入账|银行结算|入公司账户|打到公司账户/.test(stripped);
+ const c=lex.cash.test(stripped);
+ return b&&c?'both':b?'bank':c?'cash':null;
+}
+const via=k=>acc[k]?.[0]||'账户待补';
+function side(k,dr,why,party=''){
+ const [name,group]=acc[k],up=dr===['资产','费用','成本'].includes(group);
+ return {key:k,name,full:name+(party?'—'+party:''),group,up,change:up?'增加':'减少',dir:dr?'借':'贷',why};
+}
+function ask(ctx,id,question,hints=[],reason='',study=''){
+ return {...ctx,type:'ask',id,question,hints,reason,study,title:'还差一个判断'};
+}
+function stop(reason,study='',ctx={}){
+ return {...ctx,type:'stop',id:'stop',title:'暂不列分录',reason,study,hints:[]};
+}
+function post(ctx,id,title,d,c,whyD,whyC,note='',partyD='',partyC=''){
+ const partial=ctx.amount==null;
+ return {...ctx,type:partial?'partial':'entry',id,title,d:side(d,true,whyD,partyD),c:side(c,false,whyC,partyC),note,
+ question:partial?'这笔业务的金额是多少？可在原框补上金额。':'',hints:[]};
+}
+const channelHint=['银行转账','现金'];
+const commonNote='按单笔人民币业务练习，未单列税额及附加费用。';
+function moneyQuestion(x,flow,reason,study=''){
+ return ask(x,'channel',flow==='in'?'这笔款是进了银行账户，还是收到现金？':'这笔钱用银行转账还是现金支付？',channelHint,reason,study)
+}
+function block(t){
+ // 未履约、未到货、尚未发工资是有关业务的背景，不能一概当作交易未发生。
+ const wages=/工资|薪酬|薪水/.test(t)&&/计提|确认/.test(t)&&!/未计提|未确认|还没计提/.test(t);
+ const prep=/预付|先付/.test(t)&&/材料|供应商|货款|货物|商品/.test(t);
+ const buy=/购入|买入|采购|购进|买了|购买|购置/.test(t)&&/原材料|设备|机器|库存商品/.test(t);
+ const pre=/预收|客户.*预付|收到.*预付/.test(t);
+ const sale=/销售|卖出|赊销/.test(t)&&/商品|产品/.test(t);
+ let w=t.replace(/不考虑(?:增值税|税费|税金|税|代扣款?|代扣项目)|不涉及(?:增值税|税费|税|代扣款?|代扣项目)|无(?:需安装|税费|税项|税|代扣款?|代扣项目)|无需安装|无需代扣|没有代扣|没有税费|不需要安装|无在产品/g,'');
+ if(wages)w=w.replace(/(?:尚未|还没|未|没有)(?:支付|发放|发工资|发薪|发)/g,'');
+ if(prep)w=w.replace(/(?:尚未|还没|未|没有)(?:收到(?:材料|原材料|货物|货|商品)|到货|发货|入库|交货|收到货物)/g,'');
+ if(pre)w=w.replace(/(?:尚未|还没|未|没有)(?:发货|交付|提供|履约|交货|发出)/g,'');
+ if(buy)w=w.replace(/(?:货款|款项|款)?(?:尚未|还没|未|没有)(?:支付|付款|付清|付)/g,'');
+ if(sale)w=w.replace(/(?:尚未|未|还没)(?:收到货款|收款|收)/g,'');
+ if(/不(?:会|用|再|必|能|需)?(?:向.{0,8})?(?:收回|归还|还款|偿还)|无需(?:归还|偿还)|不用.{0,8}还|不还|不收回|不用还|由(?:我司|我方|本公司)承担/.test(w))return '这笔钱未明确形成可收回的垫款。请按实际承担方和采购、销售等用途另行判断。';
+ if(/明天|明日|后天|下周|下个月|下月|下星期|准备|未来|拟于|暂不|不(?:从|用|想|能|向|给|再|要|付|支|提|取|还|借|转|存|收|发|进行|汇|计提|打算)|将于|待确认|打算|拟定|拟(?:向|从|用|收|付|转|垫|计提|买|借)|打算|将要|将从|即将|计划|预计|尚待|待付|申请|审批|尚未批准|待审批|想要|能否|要不要|如果|假如|假设|假使|是否|有没有|可能|大概|疑似|应该|不确定|(?:请|待)(?:用|把|给|向|代|付|提)|未|没|并非|不是|尚无|取消|撤回|撤销|失败|作废|不成功|未遂|被拒|不曾|不会|不要|不能|[?？]/.test(w))return '存在否定、计划、疑问或尚未发生的动作。请只描述已经发生的那一步。';
+ if(/微信|支付宝|第三方|信用卡|承兑|支票|票据|银行汇票|外币|美金|美元|日元|欧元|港币|英镑|汇率|汇兑|退款|退货|退回|退还|退钱|冲回|冲销|返还货款|错转|红字|手续费|利息|折扣|折让|分期|分摊|部分|尾款|余款|预扣|代扣|扣除|含税|不含税|税率|税款|税额|税费|增值税|进项税|销项税|坏账|押金|保证金|定金|租金|老板个人|员工个人账户|自掏腰包|自费|个人卡|借条|核销|以前年度|其他方|多笔|多次|分别|各付|单价/.test(w.replace(/应收利息/g,'')))return '涉及税费、特殊结算或其他尚未覆盖的条件。当前不能据此简化为一借一贷。';
+ if(/[;；。！？!]|同时|另外|随后|接着|又(?:付|收|转|借|还)|再(?:付|收|转|借|还)|并(?:收回|支付|付款|偿还|垫付|存入|发放)|(?:和|与|及)(?:支付|收回|收到|垫付|偿还)|然后|后来(?:已|又|全额)?(?:收回|归还|还给|收到|已收)|(?:再|并|又)从银行|或者|还是|或用|或从|(?:计提|确认).*(?:并|且|后)(?:已|通过|用)?(?:银行存款|银行转账|现金)?(?:发放|支付)|结清后|随即|接下来/.test(w))return '这句话里可能有多步业务或不同选项。请一次只写已经发生的一笔。';
+ return '';
+}
+
+
+// 代垫与收回。先看本次动作，再读将来约定。主体与对方不能靠金额猜测。
+const who='(?:[小老][\\u4e00-\\u9fa5]|我公司|本公司|我司|我方|我们|公司|客户|供应商|对方|[A-Za-z]{1,8}(?:公司|客户|供应商|方)?|[甲乙丙丁戊己庚辛壬癸](?:公司|客户|供应商|方)?|[\\u4e00-\\u9fa5]{2,6}?(?:有限公司|公司|商行|工厂))';
+const canon=z=>(z||'').replace(/^(?:我公司|本公司|我司|我方|我们|公司)$/,'自己').replace(/(.+)(?:公司|方)$/,'$1').toUpperCase();
+const same=(l,r)=>canon(l)===canon(r);
+const named=z=>z&&!['公司','对方','我方','我们','我司','我公司','本公司'].includes(z);
+function freight(x,t){
+ const good=t.match(lex.freight)?.[0]||'垫款';
+ const clean=t.replace(/^(?:今天|昨日|昨天|今日|本月|刚刚|上周|刚才|本次|这次)[,，]?/,'');
+ const heads=clean.match(new RegExp('^('+who+')(?=(?:已|今天|刚|通过|从|在|用|以|先|代|替|帮|为|收|垫|把|将|向|转|给|银行|现金|网银|归还|偿还|汇|打|还给))'));
+ const recv=clean.match(new RegExp('(?:收到(?:了)?|收回|收取|收到了来自|收到来自|收到了由|收回了)('+who+')(?=转|汇|打|付|还|归还|返|偿还|给|交|之前|上次|的|支付|代垫|所欠|垫|转入|转来)'));
+ const by=clean.match(new RegExp('(?:代|替|帮|为|给)('+who+')(?:公司)?(?:先行|先|暂时|暂|代)?(?:垫|付|支付|出了|出运费)'));
+ const remit=clean.match(new RegExp('(?:转入|转给|汇入|汇给|打到|打给|还给|归还给|打入|转回|转到|转账给)(?:了)?('+who+')(?=的|银行|账户|账号|了|,|之前|上次|运费|物流费|运输费|垫|$)'));
+ const from=clean.match(new RegExp('(?:向|从)('+who+')(?:处)?(?:收回|收到)'));
+ const after=/(?:约定|之后|日后|以后|后续|将来|稍后|届时|后面|回头|应该|需要|要|会|可|将)(?:再|会|可|由|向|找|要|让|从|以后|后续|之后|会向|可向)?.{0,14}?(?:收回|归还|偿还|还给|还款|返还|还钱|还我|还$|收回来)|(?:会还|要还|会给我|会退给|会还款|需偿还|需归还|可收回|对方承担|约定收回|由.{1,10}归还)/.test(clean);
+ const recoveryTarget=clean.match(new RegExp('(?:约定|之后|日后|以后|后续|将来|届时|后面|会|可|将)(?:会|可)?(?:向|找|由|从)('+who+')(?:收回|归还|偿还|还给)'));
+ const futurePos=after?clean.search(/(?:约定|之后|日后|以后|后续|将来|稍后|届时|回头|会还|要还|可收回|可向|由.{0,8}归还|会向|将向|要向)/):-1;
+ const now=futurePos>=0?clean.slice(0,futurePos):clean;
+ const inbound=!!recv||/收到|已收|收回|到账|转入|汇入|转来|打来|转给|还给|转回|款到|汇到|转到|打到|归还|打入|转了/.test(now);
+ const pastAdvance=/(?:之前|上次|原来|原先|前期|此前|先前|以前|前几天|上个月|当初|上月|当时).{0,15}(?:垫|代付|代.{1,8}付)|(?:垫付的|代付的|垫的|代垫的|代垫款|垫付款|原垫款|垫款|垫的钱|代垫运费|代付款|代付的款|垫付过的)|收回.{0,18}(?:垫付|代垫|代付)|(?:归还|还给).{0,15}垫/.test(clean);
+ const outgoing=(!!by||/代垫|代付|垫了|替.{1,12}先付|帮.{1,12}付/.test(now))&&!/^(?:收到|收回)/.test(now);
+ const selfPaid=clean.match(new RegExp('^('+who+')(?:用银行转账|用现金|用银行存款)?(?:代|替|帮|为)('+who+')'));
+ const incoming=inbound&&(!outgoing||!!recv||pastAdvance&&/收到|收回|转入|归还|转给|还给/.test(now));
+ if(/(?:随后|已经|后来|当场|然后|之后又|之后已|当日又|当天又)(?:已|全额)?(?:收到|收回|归还|还了|还给)/.test(clean)||outgoing&&/^(?!.*(?:收到|收回)).*(?:代|替|帮|为).*(?:付|垫).*(?:,|。).*(?:后|已|又|再)(?:收回|归还|还了|转入)/.test(now))return stop('这句话写到了先付和后来收回。可以分两次输入，或将对应的两笔各写一行。','代垫运费与收回',x);
+ if(/预付|预收|订金|货款|公司承担|自行承担|自己承担|自担|我方承担|我司承担|运输服务收入|主营业务收入|运费收入|确认收入|销售收入|服务费|代收|包邮|代扣|报销/.test(clean))return stop('还涉及其他用途或承担方式，不能直接当作可收回的代垫处理。','代垫运费与收回',x);
+ if(!incoming&&!outgoing){
+  x.facts.push('用途为'+good);
+  return ask(x,'purpose','这是替别人垫付、收到还款，还是本公司负担的费用？',[],'先说明谁付给谁、谁最终承担。不能只凭费用名称确定科目。','代垫运费与收回');
+ }
+ let a='本公司',b='对方';
+ if(incoming){
+  if(recv){a=heads?.[1]||'本公司';b=recv[1]}
+  else if(remit&&heads&&!same(remit[1],heads[1])){a=remit[1];b=heads[1]}
+  else if(/^(?:[A-Za-z甲乙丙丁](?:公司)?)?(?:给|向).{1,10}(?:转了|转账|支付|归还|转去)/.test(clean))return stop('请写清本次是谁收到了谁的还款，避免把还给别人误作自己收款。','代垫运费与收回',x);
+  else if(/收回|收到/.test(now)){
+   a=heads?.[1]||'本公司';b=from?.[1]||by?.[1]||clean.match(/(?:收回|收到)(?:了)?([A-Za-z甲乙丙丁](?:公司|方)?)(?:的|代垫|垫付|垫款)/)?.[1]||'对方';
+  }else{
+   a=remit?.[1]||'本公司';b=heads?.[1]||clean.match(new RegExp('^('+who+')'))?.[1]||'对方';
+  }
+ }else{
+  a=heads?.[1]||selfPaid?.[1]||'本公司'; b=by?.[1]||clean.match(new RegExp('(?:代垫|垫付|垫了)(?:给)?('+who+')(?=的|运费|物流费|运输费)'))?.[1]||'对方';
+ }
+ if(same(a,b)||named(a)&&!named(b)&&/替我|为我|帮我|给我司/.test(clean))return stop('请明确从谁的角度记账，付款方和被代付方需能区分。','代垫运费与收回',x);
+ if(recoveryTarget&&named(b)&&named(recoveryTarget[1])&&!same(recoveryTarget[1],b))return stop('代付对象和约定收回的对象不同，需要先核清关系。','代垫运费与收回',x);
+ const parties=[...clean.matchAll(/(?:[A-Za-z]{1,8}|[甲乙丙丁戊己庚辛壬癸])(?:公司|方)?/g)].map(z=>canon(z[0]));
+ if(new Set(parties).size>2||parties.some(n=>named(a)&&named(b)&&!same(n,a)&&!same(n,b)))return stop('涉及第三方，无法确认谁向谁收回垫款。','代垫运费与收回',x);
+ if(incoming&&recv&&by&&named(by[1])&&!same(by[1],b))return stop('还款人与垫付对象不一致，暂不冲减往来款。','代垫运费与收回',x);
+ if(!incoming&&/已还给|当场还|还给了|已转回|当场转|主动转账给|随后还/.test(clean))return stop('两笔收付需分开，请将代垫和归还分别写在两行。','代垫运费与收回',x);
+ const relation=(incoming?pastAdvance:after)||(!incoming&&named(b)&&clean.includes('由'+b+'承担'));
+ const y={...x,a,b,item:good,flow:incoming?'in':'out',relation,study:'代垫运费与收回'};
+ y.facts=[a+(incoming?' 收到 '+b+' 转来的'+good:' 替 '+b+' 支付'+good),...x.facts];
+ if(!incoming&&inbound&&!after)return stop('同时出现付款和收款，请将已发生的两笔分开写。',y.study,y);
+ return freightResult(y)
+}
+function freightResult(x){
+ const {a,b,flow,via:k,relation}=x,inc=flow==='in',detail=named(b)?b:'';
+ const note=inc?'按已记入其他应收款的独立代垫回款练习，本次收款不再确认收入。':'按独立、可全额收回的代垫练习。若运费属于销售价款或由本方负担，需另行判断。';
+ const hint=inc?'若是收回垫款，'+a+'收到钱，原来向'+b+'收款的权利相应减少。':'若由'+b+'归还，'+a+'付出钱的同时取得向'+b+'收回的权利。';
+ if(!relation){
+  const q=inc?'这是'+b+'归还'+a+'之前垫付的钱吗？':b+'之后会把这笔钱还给'+a+'吗？';
+  const choices=inc?['是归还之前的垫款','不是垫款']:['之后向'+b+'收回','不用归还'];
+  const next=ask(x,inc?'isRecovery':'isAdvance',q,choices,hint,x.study);
+  next.title=inc?'已识别收款':'已识别代付';
+  if(!k)next.extra=inc?'还可一起写明收款账户，例如“是上次的垫款，银行到账”。':'还可一起写明付款方式，例如“会还，用银行转账”。';
+  return next;
+ }
+ if(!k)return moneyQuestion(x,flow,hint,x.study);
+ return inc?post(x,'recover','收回之前的垫款',k,'other',a+'已收到'+b+'归还的款项。',b+'原来欠'+a+'的垫付款减少。',note,'',detail):
+ post(x,'advance','替对方垫付费用','other',k,a+'有权向'+b+'收回这笔钱。',a+'已经用'+via(k)+'替对方付款。',note,detail);
+}
+
+
+function trade(x,t){
+ const k=x.via;
+ if(/(?:支付|偿还|付清|汇给|转给|付给)(?:给)?客户.{0,8}欠|客户.*(?:给|向)供应商|供应商.*(?:给|向)客户|供应商.*转给我|收到供应商|向客户支付|客户.*向客户/.test(t))return stop('收付双方与本公司之间的关系不清，不能直接冲减往来款。','',x);
+ const out=/(?:给|向|付给|打给|汇给|转给)供应商|欠供应商|我(?:公司|司|方|们).{0,14}(?:归还|偿还|付清|还清|支付)|本公司.{0,12}(?:归还|偿还|支付)|(?:支付|付清|付款|付给|付了|还清|还了|偿还|已付|付掉|还给|归还).{0,12}应付账款|应付账款.{0,10}(?:还清|已付|结清|支付)|赊购/.test(t);
+ const cust=/客户.{0,16}(?:还|偿|付|打|转|结清|汇|结算)|(?:收到|收回|收取).{0,14}(?:客户|应收账款)|应收账款.{0,10}(?:收|到账|结清)|(?:给|向)(?:我司|本公司|我公司|我们|我方)|赊销/.test(t);
+ const recv=lex.receive.test(t),pay=lex.pay.test(t),close=lex.close.test(t);
+ const explicitIn=cust||/应收账款/.test(t),explicitOut=out||/应付账款/.test(t);
+ if(explicitIn&&explicitOut||explicitOut&&recv&&!/供应商收到|供应商收到了/.test(t)||/应收账款/.test(t)&&pay&&!cust&&!recv||/应付账款/.test(t)&&recv)return stop('收付方向与往来对象有冲突，请写清谁向谁结款。','',x);
+ if(!lex.old.test(t)){
+  const y={...x,facts:[...x.facts,recv?'已看到收款动作':pay?'已看到付款动作':'款项与货款有关']};
+  return ask(y,'tradeKind',recv?'是收回旧欠款、客户预付款，还是本次销售？':'是支付旧欠款、先预付，还是这次购货？',recv?['是客户以前欠的货款','是客户预付款，尚未发货']:['是以前欠供应商的货款','是预付材料款，尚未收到材料'],'同样是货款，确认收入、形成合同义务和结清往来款的处理不同。',recv?'先收钱后发货':'应付账款偿还');
+ }
+ if(/预收|预付|垫付|代付|代垫|新购|本次销售|当场交易/.test(t))return stop('句中同时出现往来结算和另一种交易背景，请只保留本次动作。','',x);
+ if(!recv&&!pay&&!close&&!/(?:客户|供应商).*(?:打到|汇到|转来|还来|归还)/.test(t))return ask(x,'tradeAction','这笔旧欠款本次已经结清了吗？请写清收付双方和方式。',[],'仅有一笔欠款，无法确认现在已经结算。');
+ if(!explicitIn&&!explicitOut&&(!recv&&!/支付|付清|付给|付了|已付|偿还|还清/.test(t)||/归还|结清/.test(t)))return ask(x,'tradeFlow','是谁把钱转给谁？',['客户还给我公司','我公司支付给供应商'],'“结清”既可能是收到欠款，也可能是支付欠款。');
+ const inc=explicitIn||(!explicitOut&&recv);
+ const party=(inc?t.match(/(?:收到|收回|收取|来自|^)([A-Za-z]{1,8}(?:客户|公司)|[甲乙丙丁](?:公司|客户))(?=还|结清|转|汇|归还|支付|前欠|以前|之前|原先|上月|欠|的|付|已)/):t.match(/(?:向|给|欠|支付|偿还|付清)([A-Za-z]{1,8}(?:公司|供应商)|[甲乙丙丁](?:公司|供应商))/))?.[1]||'';
+ const y={...x,flow:inc?'in':'out',facts:[inc?'收回客户之前的欠款':'向供应商支付之前的欠款',...x.facts]};
+ if(!k)return moneyQuestion(y,y.flow,'已确认旧欠款的结算方向，收付方式决定资金科目。',inc?'':'应付账款偿还');
+ return inc?post(y,'ar','收回旧货款',k,'ar','公司实际收到款项。','原来对客户的收款权减少。','假定此前已经确认应收账款，本次只结清欠款，不重复确认收入。','',party):
+ post(y,'ap','支付旧货款','ap',k,'公司欠供应商的债务减少。','本次结算实际付出了款项。','假定此前已确认应付账款，本次不重复记录采购。',party);
+}
+function department(t){
+ const groups=[['admin',/行政|公司管理|管理部门|总部|管理人员|办公室/],['sales',/销售|市场部|营销|业务部/],['factory',/车间管理|车间一般|间接生产|车间办公|生产管理|车间共同/],['prod',/生产工人|生产人员|直接生产|一线工人|生产线工人|生产产品|产品生产|用于生产|生产领用|生产车间工人/]];
+ const a=t.replace(/车间管理人员|生产管理人员/g,'车间管理');
+ const keys=groups.filter(([k,rx])=>rx.test(a)).map(([k])=>k);
+ return keys.length>1?'conflict':keys[0]||'';
+}
+const byDept={admin:'行政管理',sales:'销售部门',factory:'生产车间间接',prod:'产品直接生产'};
+function payroll(x,t){
+ const k=x.via,dept=department(t),study='计提与发放工资';
+ const pay=/发放|支付|付清|付了|发了|发薪|发给|发工资|银行代发|已发|打给员工|转给员工/.test(t.replace(/(?:还没|尚未|未|没有)(?:发放|支付|发工资|发薪|发)/g,''));
+ if(dept==='conflict'||/奖金|社保|公积金|福利|个税|津贴|补贴|辞退/.test(t))return stop('涉及多个部门或额外薪酬项目，请分开确认金额与处理方式。',study,x);
+ if(pay){
+  if(!/已(?:经)?(?:计提|确认|入账)|计提过|前期计提|上月计提|之前计提|应付职工薪酬/.test(t))return ask(x,'wasAccrued','这笔工资之前已经计提了吗？',['之前已计提'],'支付已计提工资时才冲减原先的负债。',study);
+  if(!k)return moneyQuestion(x,'out','已计提的工资发放时会减少应付职工薪酬。',study);
+  return post({...x,facts:['发放之前已计提的工资',...x.facts]},'payrollPay','发放已计提工资','payroll',k,'偿付了原来欠职工的工资。','已向职工付出款项。','按全额发放练习，不涉及代扣、社保和个税。');
+ }
+ if(!/计提|确认|应计|计入|提取/.test(t))return ask(x,'wageStep','本次要计提工资，还是发放已计提工资？',['本次计提','发放已计提工资'],'计提时确认负债，发放时偿还这笔负债。',study);
+ if(!dept)return ask(x,'dept','这笔工资属于哪个部门或岗位？',['行政人员','销售人员','生产工人','车间管理人员'],'部门和用途决定工资计入哪项成本或费用。',study);
+ if(k)return stop('同时出现计提和收付账户，请先区分计提与实际发放。',study,x);
+ return post({...x,facts:['计提工资',byDept[dept]+'岗位',...x.facts]},'wage','计提'+byDept[dept]+'工资',dept,'payroll',byDept[dept]+'岗位的劳动应计入相应成本或费用。','职工已提供劳动，公司承担支付工资的义务。','本次只做计提，不减少银行存款。');
+}
+function simple(x,t){
+ const k=x.via,dept=department(t);
+ const msg=(id,q,h,why,study)=>ask(x,id,q,h,why,study);
+ const fact=(...s)=>({...x,facts:[...s,...x.facts]});
+ const hasBuy=/购入|采购|买进|购进|购置|买了|购买|买入|买|购得|赊购/.test(t);
+ const noTax=/不考虑(?:增值)?税|不涉及(?:增值)?税|无税|无需计税/.test(t);
+ const paid=lex.pay.test(t)||lex.close.test(t)||/用|以|通过银行|银行转账|现金购|银行付|款已付|已结清/.test(t);
+ const owed=/赊购|(?:款项|货款|价款|款)?(?:尚未|还没|未|没有)(?:支付|付款|付)|记入应付账款|款项暂欠|款项欠付/.test(t);
+ if(/应收股利|现金股利|应付股利|应收利息/.test(t)){
+  const inc=lex.receive.test(t),isInt=/应收利息/.test(t);
+  if(!/已(?:经)?(?:确认|入账|计提)|已宣告且已入账/.test(t)||!inc&&!lex.pay.test(t)||inc&&/应付股利/.test(t)||!inc&&/应收/.test(t))return stop('仅支持已确认的应收股利、应收利息的收款，或已入账的应付股利的结算。','宣告与支付现金股利',x);
+  if(!k)return moneyQuestion(x,inc?'in':'out','先确定收付款账户。');
+  return inc?post(fact('收回已确认的权利'),isInt?'intr':'divr',isInt?'收到已确认的应收利息':'收到已确认的股利',k,isInt?'intrec':'divrec','款项已经收到。','原先已入账的收款权减少。','本次不重复确认投资收益。'):
+  post(fact('结清已确认股利'),'divp','支付已确认的现金股利','divpay',k,'对股东的应付股利减少。','支付股利占用的资金减少。');
+ }
+ if(/工资|薪水|职工薪酬|发薪/.test(t))return payroll(x,t);
+ if(/借款|贷款|还贷/.test(t)){
+  const rep=/归还|偿还|还清|还了|还款|还贷|归还了|还银行/.test(t);
+  const got=/到账|收到|转入.{0,6}银行|已入账|存入银行/.test(t);
+  if(!/银行/.test(t)||/个人|朋友|职工|员工|股东|借给|借出|借支/.test(t)||rep&&got||/短期/.test(t)&&/长期/.test(t)||k==='cash')return stop('只处理公司向银行借入并到账，或用银行存款偿还借款本金的单一业务。','短借计息与偿还',x);
+  const term=/短期/.test(t)?'short':/长期/.test(t)?'long':null;
+  if(!term)return msg('term','这笔银行借款是短期还是长期？',['短期借款','长期借款'],'期限决定借款负债科目。','短借计息与偿还');
+  if(rep&&!/本金/.test(t))return msg('principal','这次偿还的全部是本金吗？',['只还本金'],'本金和利息的处理不同。','短借计息与偿还');
+  if(rep&&k!=='bank')return moneyQuestion(x,'out','偿还银行借款本金时需写明使用的账户。');
+  if(!rep&&!got)return msg('loanStep','银行借款是已到账，还是已偿还本金？',['借款已到账','用银行存款偿还本金'],'只按已发生的本金业务推导。');
+  return rep?post(fact('归还'+acc[term][0]+'本金'),'loanpay','偿还银行借款本金',term,'bank','公司需要偿还的借款减少。','偿还本金实际支出了银行存款。','本笔仅归还本金。'):
+  post(fact(acc[term][0]+'已到账'),'loan','银行借款到账','bank',term,'银行已将款项划入公司账户。','公司新增偿还借款的义务。','取得借款不会增加营业收入。');
+ }
+ if(/预收|预付|先付|先收/.test(t)&&/客户|供应商|货款|商品|材料|交货|发货/.test(t)){
+  const inc=/预收|客户.{0,8}(?:预付|先付)|收到.{0,12}预付|先收/.test(t);
+  if(/供应商/.test(t)&&inc||/结清|旧欠|前欠|已交付|已发货|已收到材料|已入库/.test(t))return stop('预收预付与已交付或旧欠款结算不能混用。请写清业务发生的时点。','先收钱后发货',x);
+  if(!/(?:尚未|未|还没|没有)(?:发货|交货|入库|履约|到货|交付|提供|收到(?:原材料|材料|商品|货物|货))/.test(t))return msg('delivery',inc?'已经向客户交付商品或提供服务了吗？':'材料或商品已经收到吗？',[inc?'尚未发货':'尚未收到材料'],'是否已履约决定现在应确认的权利或义务。',inc?'先收钱后发货':'预付供应商货款');
+  if(inc&&!/收到|到账|转入|已收|收取|汇入|预收了/.test(t))return msg('received','公司实际收到这笔预付款了吗？',['已收到'],'需确认收款事实。');
+  if(!k)return moneyQuestion(x,inc?'in':'out','预付款的性质已明确，尚需收付账户。');
+  return inc?post(fact('客户已预付','尚未履约'),'custpre','收到客户预付款',k,'contract','公司已取得客户支付的款项。','公司仍有向客户交付商品或服务的义务。','按收入准则范围内的客户合同练习，未单列增值税。'):
+  post(fact('先付供应商','货物尚未收到'),'prep','预付供应商货款','prep',k,'先付款取得了要求对方交货的权利。','公司已经向供应商支付款项。',commonNote);
+ }
+ if(/办公用品|文具|办公耗材/.test(t)){
+  if(dept!=='admin'&&dept!=='sales')return msg('officeDept','是哪个部门使用的办公用品？',['行政部门','销售部门'],'使用部门决定费用归属。');
+  if(!/立即领用|当即领用|当期领用|直接领用|当天领用|当场领用|立即使用|直接使用|当月领用|随买随用|直接耗用/.test(t)||/入库/.test(t))return msg('officeUse','购入后是否直接领用且没有先入库？',['购入后直接领用'],'若先入库或分期使用，不能直接当作本期办公费。');
+  if(!k||!paid)return moneyQuestion(x,'out','请补本次实际付款方式。');
+  return post(fact(byDept[dept]+'直接领用'),'office','支付并领用办公用品',dept,k,'当期直接耗用形成该部门的费用。','公司已为这次采购付款。',commonNote);
+ }
+ if(/广告费|宣传费|广告宣传|广告服务/.test(t)){
+  if(!/已完成|已经完成|已提供|已履约|本期已取得|已经投放|已投放|已结束/.test(t))return msg('advert','本期广告服务已经完成了吗？',['服务已完成'],'提前付款和当期取得服务需要分开处理。','销售宣传费');
+  if(!k||!paid)return moneyQuestion(x,'out','请补本次实际付款方式。','销售宣传费');
+  return post(fact('广告服务已完成'),'advert','支付当期广告宣传费','sales',k,'已取得的宣传服务用于促进销售。','本次已向服务方付款。',commonNote);
+ }
+ if(/折旧/.test(t)){
+  if(!/计提|本月应提|应计|确认/.test(t)||/累计折旧|出售|报废|出租/.test(t))return stop('这里支持已知本期折旧额的计提，暂不计算处置或累计金额。','设备购入与折旧计提',x);
+  const dep=/生产车间|生产设备|车间设备|车间用|车间固定资产/.test(t)?'factory':dept;
+  if(!['admin','sales','factory'].includes(dep))return msg('assetDept','固定资产由哪个部门使用？',['行政部门','销售部门','生产车间'],'使用部门决定折旧计入的费用或成本。','设备购入与折旧计提');
+  return post(fact(byDept[dep]+'使用'),'dep','计提当期折旧',dep,'depr','将本期使用资产的耗费计入相应成本或费用。','累计折旧是固定资产的备抵科目，贷方增加会减少资产净值。','金额须为本期应提折旧额。计提时不发生现金流。');
+ }
+ if(/原材料|材料/.test(t)&&/领用|领料|领出|领了|耗用/.test(t)){
+  if(/采购|购入|退料|销售|行政|委托|盘点|盘亏|清查|跌价|支付|转账/.test(t))return stop('请只写本次领料、用途及出库成本。','原材料用于生产',x);
+  const common=/车间一般|车间共同|车间管理|车间间接|车间日常/.test(t);
+  if(!common&&!/生产|制造产品|产品耗用/.test(t))return msg('usage','是产品直接生产领料，还是车间一般耗用？',['用于产品生产','车间一般耗用'],'直接材料与车间间接耗用的归集科目不同。','原材料用于生产');
+  return post(fact(common?'车间一般耗用':'产品生产直接领料'),'material',common?'车间一般领料':'生产领用原材料',common?'factory':'prod','inv',common?'车间一般耗用先归集到制造费用。':'直接耗用的材料成本归集到产品。','仓库中的原材料已经领出。','按所领原材料的账面成本练习。');
+ }
+ if(/完工/.test(t)&&/入库|验收/.test(t)&&/生产成本/.test(t)&&/全部|结转|无在产品/.test(t)){
+  return post(fact('完工产品转为库存'),'finished','完工产品入库','stock','prod','验收入库的产成品增加。','相应成本从生产过程转出。','按本次完工入库产品的成本练习。');
+ }
+ if(hasBuy&&/原材料|材料|设备|固定资产|机器|库存商品/.test(t)&&!/(?:前欠|以前欠|之前欠|已确认的材料货款)/.test(t)){
+  const fixed=/设备|固定资产|机器/.test(t),stock=/库存商品/.test(t);
+  const study=fixed?'设备购入与折旧计提':'购材料已入库（进项可抵扣）';
+  if(/预付款冲抵|预付款抵|安装中|需要安装|待安装|尚需安装|分批|暂估/.test(t))return stop('安装中、暂估或复杂采购需要另外处理。',study,x);
+  if(fixed&&!/达到(?:预定)?可使用|可直接使用|投入使用|达到预定使用状态/.test(t))return msg('usable','设备是否已达到预定可使用状态？',['无需安装，已达到预定可使用状态'],'设备尚需安装时，不能直接按可使用的固定资产处理。',study);
+  if(!fixed&&!/已(?:经验收|经|验收)?入库|验收入库|已入库/.test(t))return msg('arrival','货物已经验收入库吗？',['已验收入库'],'货物状态影响存货科目的选择。',study);
+  if(!noTax||!fixed&&!/实际成本/.test(t))return msg('purchaseBasis',fixed?'这题是否明确不考虑税费？':'是否按实际成本核算且不考虑税费？',[fixed?'不考虑税':'实际成本法，不考虑税'],'当前只做简化购入练习，含税业务请参考对应案例。',study);
+  if(owed&&k)return stop('同时出现欠款和付款方式，请确认是否已付款。',study,x);
+  if(!owed&&(!k||!paid))return msg('payment','这次是银行支付、现金支付，还是赊购？',['银行转账支付','现金支付','货款尚未支付'],'结算方式决定贷方科目。',study);
+  const d=fixed?'fixed':stock?'stock':'inv';
+  return post(fact(fixed?'已达到可使用状态':'按实际成本入库',owed?'货款尚未支付':'已付款'),'purchase','购入'+acc[d][0],d,owed?'ap':k,fixed?'设备已达到预定可使用状态。':'验收入库的存货增加。',owed?'尚欠供应商的货款形成负债。':'支付价款使资金减少。','按题意不考虑税费、安装及额外采购成本。');
+ }
+ if(/结转/.test(t)&&/已售|销售成本|主营业务成本|售出商品/.test(t)&&/商品/.test(t)&&!/收入|收款/.test(t)){
+  return post(fact('已售商品成本结转'),'sold','结转已售商品成本','cost','stock','本期已售商品的成本计入当期损益。','已经出售的库存商品转出。','只处理已售商品的账面成本，不包含收入确认。');
+ }
+ if(/销售商品|卖出商品|赊销|销售产品|出售商品/.test(t)&&!lex.old.test(t)){
+  if(!/控制权(?:已|已经)?转移|已转移控制权/.test(t)||!noTax||/结转|成本|预收|退回/.test(t))return msg('sale','本次商品控制权已转移吗？是否只分析收入且不考虑税？',[],'需确认收入条件与结算情况。当前仅支持单独确认销售收入或单独结转销售成本。','赊销和结转成本');
+  const credit=/赊销|未收款|货款未收/.test(t)&&/无条件/.test(t);
+  if(credit&&k||!credit&&(!k||!lex.receive.test(t)))return msg('salePay','本次已收到款项，还是已取得无条件收款权？',['已收到银行转账','货款未收，收款权无条件'],'收款状态决定借方科目。','赊销和结转成本');
+  return post(fact('商品控制权已转移',credit?'已取得无条件收款权':'已收款'),'sale','确认主营商品销售收入',credit?'ar':k,'revenue',credit?'已取得向客户收款的权利。':'已收取客户支付的本次货款。','按题设主营商品已履约，形成销售收入。','按已满足收入确认条件、不考虑税的单笔主营销售练习。需另按已售商品账面成本结转成本。');
+ }
+ if(/货款|应收账款|应付账款|前欠|赊销|赊购|旧欠|材料款|(?:供应商|客户).*欠款/.test(t))return trade(x,t);
+ return null;
+}
+
+
+const guidance=[
+ [/存货跌价|可变现净值/,'存货跌价及转回'],[/投资性房地产/,'公允价值模式期末升值'],[/长期股权|权益法|持股|被投资/,'权益法确认净利润份额'],
+ [/股份支付|期权|股权激励/,'权益结算股份支付'],[/政府补助|财政补贴/,'资产类补助总额法'],[/资产交换|非货币/,'有商业实质的设备交换'],
+ [/债务重组|债务减免/,'债务人以现金结清折让后的债务'],[/外币|美元|汇率/,'期末普通外币应收款升值'],[/持有待售/,'持有待售分类与计量'],
+ [/捐赠|民非/,'非限定性捐赠到账'],[/代付|垫付|垫款|运费|物流费/,'代垫运费与收回'],[/工资|薪酬/,'计提与发放工资'],
+ [/交易性金融资产|股票/,'交易性金融资产取得与期末下跌'],[/借款|贷款|本金|利息/,'短借计息与偿还'],[/租赁|租金/,'承租人初始确认'],
+ [/所得税/,'确认递延所得税负债'],[/合并报表|抵销|子公司/,'合并层面抵销内部往来'],[/设备出售|出售设备/,'设备出售'],
+ [/折旧|机器|设备|电脑/,'设备购入与折旧计提'],[/原材料.*生产|领用原材料/,'原材料用于生产'],[/应付账款|供应商.*欠/,'应付账款偿还'],
+ [/材料|进项税/,'购材料已入库（进项可抵扣）'],[/销售|赊销|收入/,'赊销和结转成本'],[/预收|预付/,'先收钱后发货'],
+ [/投资款|出资|注册资本/,'股东出资与资本溢价'],[/股利/,'宣告与支付现金股利'],[/无形资产|软件摊销/,'无形资产行政摊销'],[/坏账/,'核销坏账']
+];
+function studyFor(t){return guidance.find(([rx])=>rx.test(t))?.[1]||''}
+function parseOne(text){
+ const s=norm(text).replace(/帐款/g,'账款').replace(/到帐/g,'到账').replace(/转帐/g,'转账');
+ const item=library.get(norm(text));
+ const example=()=>({type:'case',id:'case',title:item[2],caseItem:item,raw:text});
+ if(item&&(norm(text)===norm(item[2])||item[4].length!==1||item[4][0][1].length!==1||item[4][0][2].length!==1))return example();
+ function read(){
+  const study=studyFor(s),guard=block(s);
+  if(guard)return stop(guard,study);
+  const {t,val,err}=amount(s);if(err)return stop(err,study);
+  const facts=val==null?[]:[money(val)];
+  const x={raw:text,amount:val,facts,via:channel(t)};
+  const deposit=/(?:现金|现钞).{0,9}(?:存入|存到|存进|送存|缴存)|(?:存入|存进|存到|缴存).{0,10}银行.{0,5}现金/.test(t)&&/银行/.test(t);
+  const take=/提取现金|取出现金|取现金|银行提现|银行取现|银行取款|从银行取(?:出|了)?(?:库存)?现金/.test(t)&&/银行/.test(t);
+  if((take||deposit)&&!/收到|收回|付给|垫付|代付|贷款|借款|发放|货款|工资|运费|收款|付款|支付|代存|客户|供应商|转账|垫款|借给|个人|付清|结清|应收|应付|采购|偿还|购入|归还|先付|交给|代收|收到|借入/.test(t)){
+   if(take&&deposit)return stop('同时出现存现与取现，请拆开。','现金存银行',x);
+   x.facts=[take?'从银行取出现金':'将库存现金送存银行',...facts];
+   return take?post(x,'withdraw','从银行提取现金','cash','bank','公司手头的现金增加。','银行账户中的余额减少。','资产在两个账户之间转移，总额不变。'):
+    post(x,'deposit','将现金存入银行','bank','cash','存入款项后，银行余额增加。','公司手头的现金减少。','现金转为银行存款，不形成营业收入。');
+  }
+  if(x.via==='both')return stop('同时出现现金和银行，有两种可能的收付账户。请只写本次实际使用的一种。',study,x);
+  if(x.via)facts.unshift(via(x.via));
+  if(lex.freight.test(t)||lex.advanced.test(t)||/垫付款|垫运费/.test(t))return freight(x,t);
+  const r=simple(x,t);
+  if(r)return r;
+  return stop('还没有可稳妥推导这类业务的规则。请写出交易双方、实际动作和款项用途，或查看相近案例。',study,x);
+ }
+ const result=read();
+ if(item){
+  const [r,d,c]=item[4][0];
+  if(result.type!=='entry'||result.d.name!==d[0][0]||result.c.name!==c[0][0]||result.amount!==d[0][1]*100)return example();
+  result.study=item[2];
+ }
+ return {...result,raw:text};
+}
+function canLink(a,b){
+ return a&&b&&a.flow==='out'&&b.flow==='in'&&a.item&&b.item&&a.item===b.item&&
+  named(a.a)&&named(a.b)&&same(a.a,b.a)&&same(a.b,b.b)&&a.amount>0&&a.amount===b.amount&&
+  ['ask','entry'].includes(a.type)&&['ask','entry'].includes(b.type);
+}
+function pairOf(l,r,yes=false,one=l.via,two=r.via){
+ const raw=l.raw+'\n'+r.raw;
+ const x={pair:[l,r],confirmed:yes,one,two,raw,amount:l.amount,
+  facts:[l.a+' 替 '+l.b+' 付'+l.item,r.a+' 收到 '+r.b+' 的款项','每笔 '+money(l.amount)]};
+ if(!yes)return ask(x,'link','第二笔是归还第一笔垫款吗？',['是同一笔','不是同一笔'],'双方和金额相同，只能提示可能相关。确认前不会冲减往来款。','代垫运费与收回');
+ if(!one||!two){
+  const both=!one&&!two;
+  return ask(x,'linkMoney',both?'两笔分别用什么方式收付？':!one?'第一笔如何付款？':'第二笔收到了哪个账户？',both?['两笔都是银行转账','第一笔现金，第二笔银行转账','两笔都是现金']:channelHint,'已确认是同一笔垫款。请补充实际收付账户。','代垫运费与收回');
+ }
+ function row(q,k){
+  const v=freightResult({...q,via:k,relation:true,facts:[q.facts[0],via(k),money(q.amount)]});
+  return v;
+ }
+ return {...x,type:'pair',title:'垫付与收回',id:'linked',rows:[row(l,one),row(r,two)],note:'在这两笔练习中，针对这笔垫款的其他应收款先增加、后减少，余额为零。'};
+}
+function pairReply(s,p){
+ const [l,r]=p.pair;
+ if(/^(?:不|否|无关|两笔无关|没有关系)/.test(s))return {...r,extra:'已取消关联，仅单独分析第二笔。'};
+ if(!/^(?:是|对|确认|没错|同一|两笔|都是|第一笔|一笔|第二笔|前一笔|后一笔|付时|付的|收的|现金|银行|转账|均为)/.test(s)||/额外|另|错|也许|可能|[?？]|\d|[元块]|不确定|未|并非|不是|不用|取消|失败|拒绝|退款|分期|代扣|手续费|微信|支付宝|其他|客户|供应商|[A-Za-z甲乙丙丁]/.test(s.replace(/^没错/,'')))return null;
+ let one=p.one,two=p.two;
+ const yes=p.confirmed||/^(?:是|对|确认|没错|同一)/.test(s);
+ const dual=s.match(/(?:第一笔|前一笔|付时|付的)(.+?)(?:,?第二笔|,?后一笔|,?收的|,?收时)(.+)/);
+ let a=null,b=null;
+ if(dual){a=channel(dual[1]);b=channel(dual[2])}
+ else if(/两笔都|都是|全是|均为|都走|都用/.test(s)){a=b=channel(s)}
+ else if(/第一笔|前一笔/.test(s)||!one&&two)a=channel(s);
+ else if(/第二笔|后一笔/.test(s)||one&&!two)b=channel(s);
+ if(a==='both'||b==='both'||a&&one&&a!==one||b&&two&&b!==two)return {...p,reason:'前后写的收付账户有冲突，请重新输入两笔完整业务。'};
+ return pairOf(l,r,yes,a||one,b||two);
+}
+function reply(s,p){
+ if(p.pair)return pairReply(s,p);
+ if(p.type==='partial'){
+  const m=amount(s);
+  if(!m.err&&m.val&&/^(?:金额|金额是|为|是|共|合计|)$/.test(m.t))return parseOne(p.raw+'，'+s);
+  return null;
+ }
+ if(p.type!=='ask')return null;
+ if(p.hints?.some(h=>norm(h)===s))return parseOne(p.raw+'，'+s);
+ if(/^(?:不是|没有|不同意|不用|不还|不收回|无关|不需要|否)|(?:不用还|不归还|不还|不收回|我司承担|自己承担)$/.test(s)&&s.length<20)return stop('已停止套用原来的假设。请重新写明这笔款项的真实用途和承担方。',p.study);
+ if(s.length>50||/^(?:今天|昨日|昨天|本月|本期|本公司|我公司|我司|[A-Za-z甲乙丙丁](?:公司)?(?:收到|代|帮|替|转|把|支付|用|通过))/.test(s))return null;
+ const isChannel=/^(?:通过|用|走|是|已|款已|收款|付款|付的|收的|用的|收到)?(?:银行(?:转账|存款|汇款|账户|到账|支付|收款|付款)?|转账|现金|现钞|网银)(?:支付|付的|收的|付款|收到|到账|转账|支付的|收入|收款|付|了)?$/;
+ if(p.item){
+  if(p.amount&&/[\d零一二三四五六七八九十百千万]+(?:元|块)/.test(s))return null;
+  const positive=/^(?:是(?:的|同一笔)?|会|会还|要还|对|没错|是的会还|会收回|可以收回|需要收回)(?:,|$)/.test(s);
+  const related=/归还|会还|要还|收回|上次|之前|以前|代垫|垫款|垫付/.test(s);
+  if(!isChannel.test(s)&&!positive&&!related&&!/^(?:银行转账|现金|转账),/.test(s))return null;
+  if(/^(?:收到|收回|转入|归还|支付|偿还|代付|垫付).*\d+[元块]/.test(s)||/是.*(?:收入|服务费|押金|保证金|货款)/.test(s))return null;
+  let extra=s;
+  if(positive&&!related)extra=extra+','+(p.flow==='in'?'是之前的垫款':'之后向'+p.b+'收回');
+  if(isChannel.test(s))extra=s==='银行'?'银行转账':s;
+  return parseOne(p.raw+'，'+extra);
+ }
+ if(isChannel.test(s)||/^(?:属于|是|给|为)?(?:行政|销售人员|生产工人|车间管理|管理部门|上次|之前|以前|旧欠|客户以前|客户之前|上月欠|已经计提|已计提|预付款|之前欠|前欠|短期|长期|只还本金|已发放|尚未发货|已验收入库|不考虑税|实际成本法|用于生产)\D{0,15}$/.test(s))return parseOne(p.raw+'，'+(s==='银行'?'银行转账':s));
+ return null;
+}
+function analyze(input,prev=null){
+ const text=String(input??'').trim();
+ if(!text)return stop('请写一句已经发生的业务。');
+ if(text.length>320)return stop('描述过长，请只写当前一笔业务。');
+ const clean=norm(text);
+ if(library.has(clean))return parseOne(text);
+ const lines=text.split(/[\n\r；;。]+/).map(s=>s.trim()).filter(Boolean);
+ if(lines.length>1){
+  if(lines.length===2){
+   const l=parseOne(lines[0]),r=parseOne(lines[1]);
+   if(canLink(l,r))return pairOf(l,r);
+   if(l.type==='ask'||l.type==='partial'){
+    const extra=reply(norm(lines[1]),l);
+    if(extra&&extra.type!=='stop')return extra;
+   }
+  }
+  return stop('检测到多笔或多句内容。请分笔输入，只有双方和金额一致的代垫与收回可一起确认。');
+ }
+ if(prev&&prev.raw&&norm(prev.raw)!==clean&&!clean.startsWith(norm(prev.raw))&&clean.length<=55){
+  const joined=reply(clean,prev);if(joined)return joined;
+ }
+ const current=parseOne(text);
+ if(prev&&canLink(prev,current))return pairOf(prev,current);
+ return current;
+}
+return {analyze,money,acc,library,norm};
+})();
+
+</script>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id),input=$('input'),result=$('result'),initial=input.placeholder,form=$('form');
+let last=null,mode='new';
+const el=(p,tag,value,cls)=>{
+ const n=document.createElement(tag);
+ if(cls)n.className=cls;
+ if(value!==undefined)n.textContent=value;
+ p.append(n);return n;
+};
+function button(p,text,cls,handler){
+ const b=el(p,'button',text,cls);b.type='button';b.addEventListener('click',handler);return b;
+}
+function facts(p,items){
+ if(!items?.length)return;
+ const wrap=el(p,'div',undefined,'facts');
+ for(const s of new Set(items.filter(Boolean)))el(wrap,'span',s,'fact');
+}
+function head(p,title,hint){
+ const div=el(p,'div',undefined,'rowhead');
+ el(div,'h2',title);if(hint)el(div,'span',hint,'badge');
+}
+function ledgerLine(p,dir,name,amount,explain=''){
+ const row=el(p,'div',undefined,'row');el(row,'b',dir+'：');
+ const item=el(row,'span',name);if(explain)el(item,'small',explain);
+ el(row,'span',Book.money(amount),'amt');
+}
+function entry(p,r,pair=false){
+ facts(p,r.facts);el(p,'h3','先看科目增减');
+ const cards=el(p,'div',undefined,'cards');
+ for(const line of [r.d,r.c]){
+  const n=el(cards,'div',undefined,'card');
+  el(n,'strong',line.full);el(n,'span',line.group+line.change+'，记'+line.dir+'方','tag');
+  el(n,'p',line.why);
+ }
+ el(p,'h3',r.type==='partial'?'借贷方向':'会计分录');
+ const ledger=el(p,'div',undefined,'ledger');
+ for(const line of [r.d,r.c])ledgerLine(ledger,line.dir,line.full,r.amount);
+ if(!pair&&r.note)el(p,'p',r.note,'note');
+ if(r.question)el(p,'p',r.question,'bigask');
+}
+const groups=[
+ [/^(?:累计折旧|累计摊销|坏账准备|存货跌价准备|固定资产减值准备|持有待售资产减值准备)/,'资产备抵',false],
+ [/^(?:库存现金|银行存款|其他货币资金|应收|其他应收款|预付账款|交易性金融资产|原材料|库存商品|周转材料|委托加工物资|材料采购|持有待售资产|固定资产|在建工程|无形资产|长期待摊费用|投资性房地产|长期股权投资|债权投资|其他权益工具投资|合同资产|使用权资产)(?!清理|减值准备)/,'资产',true],
+ [/^(?:应付|应交税费|短期借款|长期借款|合同负债|递延收益|递延所得税负债|预计负债|租赁负债)/,'负债',false],
+ [/^(?:生产成本|制造费用)/,'成本',true],
+ [/^(?:管理费用|销售费用|财务费用|税金及附加|主营业务成本|所得税费用|营业外支出|资产减值损失)/,'费用或损失',true],
+ [/^(?:主营业务收入|其他收益|营业外收入|投资收益|公允价值变动损益|资产处置损益)/,'损益类科目',null],
+ [/^(?:实收资本|资本公积|其他综合收益|盈余公积|利润分配|本年利润)/,'所有者权益类科目',null]
+];
+function explainCase(name,dir,reason){
+ if(/合并工作底稿|政府会计|民间非营利/.test(reason))return '';
+ const g=groups.find(([rx])=>rx.test(name));if(!g)return '';
+ if(g[2]===null)return g[1];
+ return g[1]+(g[2]===(dir==='借')?'增加或转入':'减少或转出');
+}
+function showCase(p,item){
+ const [level,area,title,stem,steps]=item;
+ el(p,'p',level+'级会计实务 · '+area,'case-head');head(p,title,'案例原题');el(p,'p',stem,'stem');
+ steps.forEach(([reason,d,c],i)=>{
+  el(p,'h3',(i+1)+'. '+reason);
+  if(!d.length&&!c.length)return;
+  const grid=el(p,'div',undefined,'ledger');
+  for(const [side,rows] of [['借',d],['贷',c]])for(const [n,v] of rows)
+    ledgerLine(grid,side,n,Math.round(v*100),explainCase(n,side,reason+area));
+ });
+ el(p,'p','以上金额来自案例原题，只适用于题干列明的条件。','note');
+}
+function libraryButton(p,title){
+ const item=Book.library.get(Book.norm(title));
+ if(!item)return;
+ const d=el(p,'details',undefined,'note');
+ el(d,'summary','参考案例 · '+title);
+ d.addEventListener('toggle',()=>{
+  if(d.open&&!d.querySelector('.sample')){
+   const sample=el(d,'div',undefined,'sample');
+   showCase(sample,item);
+  }
+ });
+}
+function feedback(p,r){
+ facts(p,r.facts);
+ if(r.reason)el(p,'p',r.reason,'reason');
+ if(r.type==='ask'&&r.item&&r.a&&r.b){
+  const incoming=r.flow==='in',who=r.b==='对方'?'':'—'+r.b;
+  const fund=r.via?Book.acc[r.via][0]:incoming?'实际收款账户':'实际付款账户';
+  const line=incoming?'借记'+fund+'，贷记其他应收款'+who:'借记其他应收款'+who+'，贷记'+fund;
+  el(p,'p',(r.relation?'按独立代垫考虑，':incoming?'如果确为收回独立垫款，':'如果这笔独立代垫可以收回，')+line+'。','reason');
+ }
+ if(r.question)el(p,'p',r.question,'bigask');
+ if(r.hints?.length){
+  const n=el(p,'div',undefined,'choices');
+  for(const hint of r.hints)button(n,hint,'choice',()=>submit(hint));
+ }
+ if(r.extra)el(p,'p',r.extra,'note');
+ if(r.id==='link')el(p,'p','也可以在上方直接补充“是同一笔，两笔都用银行转账”。','note');
+ if(r.type==='stop'&&r.raw&&r.raw.length<320)button(p,'修改这句话','link',()=>{input.value=r.raw;input.focus()});
+}
+function setForm(r){
+ mode=r&&(r.type==='ask'||r.type==='partial')?'reply':'new';
+ $('context').hidden=mode!=='reply';$('previous').textContent=mode==='reply'?r.raw:'';
+ $('label').textContent=mode==='reply'?'补充信息，或另写一笔':'发生了什么？';
+ input.placeholder=mode==='reply'?(r.type==='partial'?'例如，425 元':r.question||'在这里补充一句') :initial;
+ input.value=mode==='reply'?'':r?.type==='pair'?r.raw:(r?.raw||'');
+}
+function submit(text,independent=false){
+ const r=Book.analyze(text,independent?null:last);last=r;
+ setForm(r);result.replaceChildren();result.hidden=false;result.className='result '+r.type;
+ if(r.type==='case')showCase(result,r.caseItem);
+ else if(r.type==='pair'){
+  head(result,r.title,'已确认关联');
+  r.rows.forEach((v,i)=>{const box=el(result,'div',undefined,'part');el(box,'h3',(i?'第二笔 · ':'第一笔 · ')+v.title);entry(box,v,true)});
+  el(result,'p',r.note,'note');
+ }else if(r.type==='entry'||r.type==='partial'){
+  head(result,r.title,r.type==='partial'?'金额待补':Book.library.has(Book.norm(r.raw))?'原题解析':'单笔分析');
+  entry(result,r);
+ }else{
+  head(result,r.title,r.type==='ask'?'待补充':'需核对');feedback(result,r);
+  if(r.study)libraryButton(result,r.study);
+ }
+ if(result.getBoundingClientRect().top>innerHeight*.76)result.scrollIntoView({block:'start'});
+}
+function reset(){
+ last=null;setForm(null);input.value='';result.replaceChildren();result.hidden=true;
+}
+form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim())submit(input.value);else input.focus()});
+input.addEventListener('keydown',e=>{if(!e.isComposing&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('submit').click()}});
+$('clear').addEventListener('click',()=>{reset();input.focus()});
+$('edit').addEventListener('click',()=>{const raw=last?.raw||'';reset();input.value=raw;input.focus()});
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>submit(b.dataset.ex,b.dataset.ex!=='A收到B转入的运费425元')));
+const query=$('case-search'),level=$('case-level'),list=$('case-list');
+function populate(){
+ list.replaceChildren();const needle=Book.norm(query.value).toLowerCase();
+ const found=CASES.filter(c=>(!level.value||level.value===c[0])&&Book.norm(c.slice(1,4).join(' ')).toLowerCase().includes(needle));
+ $('case-count').textContent=found.length+' 个案例';
+ for(const item of found){
+  const b=button(list,item[2],'case-button',()=>{submit(item[2],true);result.scrollIntoView({block:'start'})});
+  el(b,'small',item[0]+'级 · '+item[1],'micro');
+ }
+ if(!found.length)el(list,'p','没有找到相符案例。可试试“存货”“工资”或“租赁”。','minor');
+}
+$('case-total').textContent=CASES.length+' 例';
+level.addEventListener('change',populate);query.addEventListener('input',populate);
+function bootstrap(){reset();level.value='';query.value='';$('cases').open=false;populate()}
+bootstrap();
+window.addEventListener('pageshow',e=>{if(e.persisted)bootstrap()});
+window.addEventListener('pagehide',()=>{reset();query.value='';level.value=''});
+})();
+
+</script></body></html>
